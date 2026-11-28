@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Gia Sư - TKB & Tính Học Phí</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EDE5D8',
+                        },
+                        mint: {
+                            50: '#F0FDF8',
+                            100: '#CCFBEF',
+                            200: '#99F6E0',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        lavender: {
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                        },
+                        peach: {
+                            50: '#FFF5F2',
+                            100: '#FFE4DC',
+                            200: '#FFC9B9',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                        },
+                        skysoft: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        },
+                        ambersoft: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3EB;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.18s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-lavender-100 selection:text-lavender-700">
+
+    <!-- Thanh tiêu đề & Điều hướng chính -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Tên ứng dụng -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-lavender-500 to-skysoft-500 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-800 leading-tight">Sổ Tay Gia Sư</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500">Quản lý TKB tối & Tính học phí 3 học sinh</p>
+                </div>
+            </div>
+
+            <!-- Thanh chuyển đổi 2 Tab chính -->
+            <nav aria-label="Chuyển đổi chế độ" class="order-3 lg:order-2 w-full lg:w-auto flex bg-cream-100 p-1 rounded-2xl border border-cream-200">
+                <button type="button" id="tabBtnFinance" onclick="switchTab('finance')" class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Tính Tiền & Nhật Ký</span>
+                    <span id="unpaidBadgeHeader" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-peach-500 text-white font-bold">0</span>
+                </button>
+                <button type="button" id="tabBtnTkb" onclick="switchTab('tkb')" class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Thời Khóa Biểu (TKB)</span>
+                </button>
+            </nav>
+
+            <!-- Tiện ích Đồng bộ, Nhập/Xuất CSV & Sao lưu JSON -->
+            <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2">
+                <button type="button" id="headerSyncBtn" onclick="openSyncModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-200 text-slate-700 text-xs font-semibold transition cursor-pointer" title="Đồng bộ dữ liệu sang máy khác">
+                    <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                    <span id="syncStatusText" class="max-w-[115px] sm:max-w-[160px] truncate">Lưu cục bộ</span>
+                </button>
+
+                <button type="button" onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-200 text-slate-700 text-xs font-semibold transition cursor-pointer" title="Nhập CSV / Sao lưu & Khôi phục JSON">
+                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Nhập / Sao lưu</span>
+                </button>
+
+                <button type="button" onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 active:scale-[0.98] text-white text-xs font-semibold transition shadow-sm cursor-pointer" title="Xuất file Excel (.CSV)">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Xuất Excel</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: TÍNH TIỀN HỌC & NHẬT KÝ BUỔI DẠY                             -->
+        <!-- =================================================================== -->
+        <div id="viewFinance" class="space-y-6">
+            <!-- Thanh tổng quan & Bộ lọc tháng -->
+            <section class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <div class="space-y-1.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender-50 text-lavender-700 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-lavender-500"></span>
+                        <span id="summaryMonthLabel">Tổng hợp học phí tháng 11/2026</span>
+                    </div>
+                    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-1">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Chưa thu (Cần báo PH)</span>
+                            <span id="totalUnpaidAmount" class="text-2xl sm:text-3xl font-extrabold text-peach-600 tracking-tight">0 đ</span>
+                        </div>
+                        <div class="h-8 w-px bg-cream-200 hidden sm:block"></div>
+                        <div>
+                            <span class="text-xs text-slate-500 block">Đã thu trong kỳ</span>
+                            <span id="totalPaidAmount" class="text-lg sm:text-xl font-bold text-mint-600">0 đ</span>
+                        </div>
+                        <div class="h-8 w-px bg-cream-200 hidden sm:block"></div>
+                        <div>
+                            <span class="text-xs text-slate-500 block">Tổng buổi đã dạy</span>
+                            <span id="totalSessionsCount" class="text-lg sm:text-xl font-bold text-slate-700">0 buổi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bộ lọc tháng -->
+                <div class="flex flex-wrap items-center gap-2.5 bg-cream-50 p-3 rounded-2xl border border-cream-200">
+                    <label for="monthFilter" class="text-xs font-semibold text-slate-600 pl-1">Tháng:</label>
+                    <input type="month" id="monthFilter" onchange="handleMonthChange(this.value)" class="px-3 py-2 rounded-xl bg-white border border-cream-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    <button type="button" onclick="resetMonthToDefault()" class="px-3 py-2 rounded-xl bg-white hover:bg-cream-100 border border-cream-200 text-xs font-semibold text-slate-600 transition cursor-pointer">
+                        Tháng 11/2026
+                    </button>
+                    <button type="button" onclick="showAllMonths()" id="btnAllMonths" class="px-3 py-2 rounded-xl bg-white hover:bg-cream-100 border border-cream-200 text-xs font-semibold text-slate-600 transition cursor-pointer">
+                        Tất cả
+                    </button>
+                </div>
+            </section>
+
+            <!-- Khu vực 3 Thẻ Hồ Sơ Học Sinh -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span>Học phí 3 học sinh</span>
+                        <span class="text-xs font-normal text-slate-400">(Bấm bút chì để sửa thông tin & đơn giá)</span>
+                    </h2>
+                </div>
+                <div id="studentsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"></div>
+            </section>
+
+            <!-- Form Ghi Chép Buổi Dạy & Bảng Nhật Ký -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Cột trái: Form thêm buổi dạy mới -->
+                <div class="lg:col-span-4 bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-xs lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-2xl bg-mint-50 text-mint-600 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-800">Ghi chép buổi dạy</h3>
+                                <p class="text-xs text-slate-500">Thêm buổi học vào bảng tính tiền</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="switchTab('tkb')" class="text-xs font-semibold text-lavender-600 hover:text-lavender-700 underline cursor-pointer">
+                            Xem TKB &rarr;
+                        </button>
+                    </div>
+
+                    <form id="addSessionForm" onsubmit="handleAddSession(event)" class="space-y-4">
+                        <div>
+                            <label for="sessionStudent" class="block text-xs font-semibold text-slate-700 mb-1.5">Học sinh</label>
+                            <select id="sessionStudent" onchange="updateFormUnitHint()" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:bg-white transition"></select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="sessionDate" class="block text-xs font-semibold text-slate-700 mb-1.5">Ngày dạy</label>
+                                <input type="date" id="sessionDate" required class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label for="sessionQuantity" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Số lượng (<span id="formUnitLabel">buổi</span>)
+                                </label>
+                                <input type="number" id="sessionQuantity" step="0.5" min="0.5" max="24" value="1" required class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:bg-white transition">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] text-slate-400 mr-1">Chọn nhanh:</span>
+                            <button type="button" onclick="setQuickQty(1)" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-medium text-slate-700 transition cursor-pointer">1</button>
+                            <button type="button" onclick="setQuickQty(1.5)" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-medium text-slate-700 transition cursor-pointer">1.5</button>
+                            <button type="button" onclick="setQuickQty(2)" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-medium text-slate-700 transition cursor-pointer">2</button>
+                            <button type="button" onclick="setQuickQty(2.5)" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-medium text-slate-700 transition cursor-pointer">2.5</button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="sessionStatus" class="block text-xs font-semibold text-slate-700 mb-1.5">Trạng thái dạy</label>
+                                <select id="sessionStatus" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:bg-white transition">
+                                    <option value="taught">Đã dạy</option>
+                                    <option value="makeup">Dạy bù</option>
+                                    <option value="cancelled">Nghỉ (0đ)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="sessionPaid" class="block text-xs font-semibold text-slate-700 mb-1.5">Thanh toán</label>
+                                <select id="sessionPaid" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:bg-white transition">
+                                    <option value="unpaid">Chưa thu tiền</option>
+                                    <option value="paid">Đã thu tiền</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sessionNotes" class="block text-xs font-semibold text-slate-700 mb-1.5">Nội dung bài dạy / Nhận xét</label>
+                            <textarea id="sessionNotes" rows="2" placeholder="VD: Ôn tập thì hiện tại hoàn thành, làm đề giữa kỳ..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:bg-white transition resize-none"></textarea>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-lavender-50/70 border border-lavender-100 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-600">Thành tiền dự kiến:</span>
+                            <span id="formEstimatedFee" class="text-sm font-bold text-lavender-700">0 đ</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Lưu buổi dạy</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Cột phải: Nhật ký chi tiết -->
+                <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800">Nhật ký các buổi dạy</h3>
+                            <p class="text-xs text-slate-500">Bấm trực tiếp vào trạng thái thu tiền để cập nhật nhanh</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="filterStudentSelect" onchange="handleFilterChange()" class="px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                                <option value="all">Tất cả học sinh</option>
+                            </select>
+
+                            <select id="filterPaymentSelect" onchange="handleFilterChange()" class="px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                                <option value="all">Mọi trạng thái</option>
+                                <option value="unpaid">Chưa thu tiền</option>
+                                <option value="paid">Đã thu tiền</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Bảng Desktop -->
+                    <div class="hidden md:block overflow-x-auto rounded-2xl border border-cream-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-cream-50 border-b border-cream-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 px-4">Ngày</th>
+                                    <th class="py-3 px-4">Học sinh</th>
+                                    <th class="py-3 px-4">Thời lượng</th>
+                                    <th class="py-3 px-4">Nội dung</th>
+                                    <th class="py-3 px-4 text-right">Học phí</th>
+                                    <th class="py-3 px-4 text-center">Thu tiền</th>
+                                    <th class="py-3 px-4 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sessionsTableBody" class="divide-y divide-cream-100 text-sm"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Danh sách Mobile -->
+                    <div id="sessionsMobileList" class="md:hidden space-y-3"></div>
+
+                    <!-- Trạng thái trống -->
+                    <div id="emptySessionsState" class="hidden py-12 px-4 text-center space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-cream-100 text-slate-400 flex items-center justify-center mx-auto">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-700">Chưa có buổi dạy nào khớp bộ lọc</p>
+                        <p class="text-xs text-slate-500">Thử chọn tháng khác hoặc ghi nhận buổi dạy mới bên cạnh.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: THỜI KHÓA BIỂU (TKB) - LỊCH CỐ ĐỊNH THEO TÊN & TỐI CÁC THỨ   -->
+        <!-- =================================================================== -->
+        <div id="viewTkb" class="hidden space-y-6">
+
+            <!-- Khu vực 1: Lịch cố định theo từng học sinh (Tối các thứ trong tuần) -->
+            <section class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender-50 text-lavender-700 text-xs font-semibold mb-1">
+                            <span>📌 Lịch cố định hàng tuần theo từng em</span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800">Lịch học cố định tối các thứ</h2>
+                        <p class="text-xs text-slate-500">Mỗi em chỉ cố định vào các tối đã chọn trong tuần (không phải ngày nào cũng học)</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openShareTkbModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                            <svg class="w-4 h-4 text-lavender-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                            <span>Copy TKB gửi PH</span>
+                        </button>
+                        <button type="button" onclick="openFixedScheduleModal(students[0]?.id)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white text-xs font-semibold transition shadow-xs cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                            <span>+ Xếp lịch cố định theo HS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Thẻ tóm tắt lịch cố định của 3 học sinh -->
+                <div id="fixedStudentsSummaryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- Khu vực 2: Điều hướng tuần & Thêm buổi dạy bù / đột xuất -->
+            <section class="bg-white rounded-3xl p-4 sm:p-5 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex items-center bg-cream-50 p-1 rounded-2xl border border-cream-200">
+                        <button type="button" onclick="changeTkbWeek(-1)" class="p-2 rounded-xl hover:bg-white text-slate-600 transition cursor-pointer" title="Tuần trước">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <button type="button" onclick="resetTkbWeek()" class="px-3 py-1.5 rounded-xl bg-white shadow-2xs text-xs font-bold text-slate-700 transition cursor-pointer">
+                            Tuần này
+                        </button>
+                        <button type="button" onclick="changeTkbWeek(1)" class="p-2 rounded-xl hover:bg-white text-slate-600 transition cursor-pointer" title="Tuần sau">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                    <div class="px-2">
+                        <span id="tkbWeekRangeLabel" class="text-sm font-bold text-slate-800 block">Tuần 23/11 - 29/11/2026</span>
+                        <span id="tkbWeekSummaryCount" class="text-xs text-slate-500">0 ca dạy trong tuần này</span>
+                    </div>
+                </div>
+
+                <!-- Nút thêm buổi dạy bù / đổi lịch tuần này -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openMakeupModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-semibold transition shadow-xs cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        <span>+ Thêm buổi dạy bù / Đổi lịch tuần này</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Khu vực 3: Lưới TKB 7 ngày (Ưu tiên Buổi Tối lên đầu) -->
+            <section class="space-y-4">
+                <!-- Thanh lọc nhanh theo thứ trên Mobile / Tablet -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <button type="button" onclick="setTkbDayFilter('all')" id="tkbFilterDay_all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white shrink-0 transition cursor-pointer">Cả tuần (7 ngày)</button>
+                    <button type="button" onclick="setTkbDayFilter('2')" id="tkbFilterDay_2" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer">Thứ 2</button>
+                    <button type="button" onclick="setTkbDayFilter('3')" id="tkbFilterDay_3" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer">Thứ 3</button>
+                    <button type="button" onclick="setTkbDayFilter('4')" id="tkbFilterDay_4" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer">Thứ 4</button>
+                    <button type="button" onclick="setTkbDayFilter('5')" id="tkbFilterDay_5" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer">Thứ 5</button>
+                    <button type="button" onclick="setTkbDayFilter('6')" id="tkbFilterDay_6" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer">Thứ 6</button>
+                    <button type="button" onclick="setTkbDayFilter('7')" id="tkbFilterDay_7" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer">Thứ 7</button>
+                    <button type="button" onclick="setTkbDayFilter('0')" id="tkbFilterDay_0" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer">Chủ Nhật</button>
+                </div>
+
+                <!-- Container hiển thị lưới TKB (Tối ưu hiển thị Buổi Tối lên đầu) -->
+                <div id="tkbBoardContainer" class="space-y-4"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ======================================================================= -->
+    <!-- CÁC HỘP THOẠI (MODALS)                                                  -->
+    <!-- ======================================================================= -->
+
+    <!-- Modal 1: Chỉnh Lịch Cố Định Theo Tên Học Sinh & Tối Các Thứ -->
+    <div id="fixedScheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Lịch cố định theo học sinh</h3>
+                    <p class="text-xs text-slate-500">Tích chọn đúng các thứ học cố định trong tuần của em này</p>
+                </div>
+                <button type="button" onclick="closeModal('fixedScheduleModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveFixedStudentSchedule(event)" class="space-y-4">
+                <!-- Bước 1: Chọn tên học sinh -->
+                <div>
+                    <label for="fixedStudentSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">1. Chọn học sinh</label>
+                    <select id="fixedStudentSelect" onchange="populateFixedModalForStudent(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400"></select>
+                </div>
+
+                <!-- Bước 2: Tích chọn các thứ cố định trong tuần -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">2. Tích chọn các thứ cố định trong tuần</label>
+                        <button type="button" onclick="clearAllFixedDaysSelection()" class="text-[11px] font-semibold text-peach-600 hover:underline cursor-pointer">Bỏ chọn hết</button>
+                    </div>
+                    <div id="fixedDayPillsContainer" class="grid grid-cols-7 gap-1.5">
+                        <!-- Render 7 nút T2..CN bằng JS -->
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1.5">Chỉ những thứ được tô màu mới là lịch cố định của học sinh này.</p>
+                </div>
+
+                <!-- Bước 3: Buổi học mặc định & Hình thức -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="fixedDefaultPeriod" class="block text-xs font-semibold text-slate-700 mb-1">3. Buổi học cố định</label>
+                        <select id="fixedDefaultPeriod" onchange="onFixedPeriodChange(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                            <option value="evening">🌙 Buổi Tối (Mặc định)</option>
+                            <option value="afternoon">🌤️ Buổi Chiều</option>
+                            <option value="morning">☀️ Buổi Sáng</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fixedDefaultMode" class="block text-xs font-semibold text-slate-700 mb-1">Hình thức dạy</label>
+                        <select id="fixedDefaultMode" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                            <option value="home">🏠 Dạy tại nhà</option>
+                            <option value="online">💻 Dạy Online</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Bước 4: Khung giờ mặc định áp dụng cho các thứ đã tích -->
+                <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700">4. Khung giờ chung cho các thứ đã tích</span>
+                        <button type="button" onclick="applyDefaultTimeToAllSelectedDays()" class="text-[11px] font-semibold text-lavender-600 hover:underline cursor-pointer">Áp dụng cho tất cả thứ</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="fixedDefaultStart" class="block text-[11px] text-slate-500 mb-1">Giờ bắt đầu</label>
+                            <input type="time" id="fixedDefaultStart" value="19:30" onchange="applyDefaultTimeToAllSelectedDays()" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                        </div>
+                        <div>
+                            <label for="fixedDefaultEnd" class="block text-[11px] text-slate-500 mb-1">Giờ kết thúc</label>
+                            <input type="time" id="fixedDefaultEnd" value="21:00" onchange="applyDefaultTimeToAllSelectedDays()" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chi tiết giờ từng thứ đã tích (Cho phép chỉnh riêng giờ nếu T2 học giờ khác T5) -->
+                <div id="perDayTimeCustomizer" class="space-y-2"></div>
+
+                <!-- Cảnh báo trùng lịch tự động với 2 học sinh còn lại -->
+                <div id="fixedConflictWarning" class="hidden p-3 rounded-2xl bg-peach-50 border border-peach-200 text-xs text-peach-700 space-y-1">
+                    <p class="font-bold">⚠️ Cảnh báo trùng giờ với học sinh khác:</p>
+                    <div id="fixedConflictDetails" class="space-y-0.5"></div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-cream-100">
+                    <button type="button" onclick="closeModal('fixedScheduleModal')" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-sm font-medium transition cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold transition shadow-xs cursor-pointer">Lưu lịch cố định</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Thêm Buổi Dạy Bù / Đổi Lịch Tuần Này -->
+    <div id="makeupScheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Thêm buổi dạy bù / Đổi lịch</h3>
+                    <p class="text-xs text-slate-500">Chỉ áp dụng cho đúng ngày & tuần bạn chọn</p>
+                </div>
+                <button type="button" onclick="closeModal('makeupScheduleModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveMakeupSchedule(event)" class="space-y-4">
+                <div>
+                    <label for="makeupStudentSelect" class="block text-xs font-semibold text-slate-700 mb-1">Học sinh</label>
+                    <select id="makeupStudentSelect" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400"></select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="makeupDateInput" class="block text-xs font-semibold text-slate-700 mb-1">Ngày dạy bù</label>
+                        <input type="date" id="makeupDateInput" required onchange="checkMakeupConflict()" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                    <div>
+                        <label for="makeupPeriodSelect" class="block text-xs font-semibold text-slate-700 mb-1">Buổi học</label>
+                        <select id="makeupPeriodSelect" onchange="onMakeupPeriodChange(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                            <option value="evening">🌙 Buổi Tối</option>
+                            <option value="afternoon">🌤️ Buổi Chiều</option>
+                            <option value="morning">☀️ Buổi Sáng</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="makeupStartTime" class="block text-xs font-semibold text-slate-700 mb-1">Từ giờ</label>
+                        <input type="time" id="makeupStartTime" value="19:30" required onchange="checkMakeupConflict()" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                    <div>
+                        <label for="makeupEndTime" class="block text-xs font-semibold text-slate-700 mb-1">Đến giờ</label>
+                        <input type="time" id="makeupEndTime" value="21:00" required onchange="checkMakeupConflict()" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="makeupModeSelect" class="block text-xs font-semibold text-slate-700 mb-1">Hình thức</label>
+                        <select id="makeupModeSelect" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                            <option value="home">🏠 Tại nhà</option>
+                            <option value="online">💻 Online</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="makeupNoteInput" class="block text-xs font-semibold text-slate-700 mb-1">Ghi chú</label>
+                        <input type="text" id="makeupNoteInput" placeholder="VD: Dạy bù thứ 5..." class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                </div>
+
+                <div id="makeupConflictWarning" class="hidden p-3 rounded-xl bg-peach-50 border border-peach-200 text-xs text-peach-700 font-medium"></div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('makeupScheduleModal')" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-sm font-medium transition cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-sm font-semibold transition cursor-pointer">Thêm vào TKB</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Copy TKB Gửi Phụ Huynh -->
+    <div id="shareTkbModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Sao chép Thời Khóa Biểu</h3>
+                    <p class="text-xs text-slate-500">Gửi lịch học cố định & lịch tuần này qua Zalo / Messenger</p>
+                </div>
+                <button type="button" onclick="closeModal('shareTkbModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="shareTkbStudentButtons"></div>
+
+            <div>
+                <textarea id="tkbSharePreviewText" rows="9" readonly class="w-full p-4 rounded-2xl bg-cream-50 border border-cream-200 text-xs sm:text-sm text-slate-700 leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="closeModal('shareTkbModal')" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-sm font-medium transition cursor-pointer">Đóng</button>
+                <button type="button" onclick="copyTextFromElement('tkbSharePreviewText', 'Đã sao chép Thời Khóa Biểu!')" class="px-5 py-2.5 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    <span>Sao chép TKB</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Chỉnh Sửa Hồ Sơ Học Sinh -->
+    <div id="editStudentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-800">Chỉnh sửa thông tin học sinh</h3>
+                <button type="button" onclick="closeModal('editStudentModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveStudent(event)" class="space-y-4">
+                <input type="hidden" id="editStudentId">
+                <div>
+                    <label for="editStudentName" class="block text-xs font-semibold text-slate-700 mb-1">Tên học sinh</label>
+                    <input type="text" id="editStudentName" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div>
+                    <label for="editStudentSubject" class="block text-xs font-semibold text-slate-700 mb-1">Môn học / Lớp</label>
+                    <input type="text" id="editStudentSubject" placeholder="VD: Tiếng Anh 7" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="editStudentBillingType" class="block text-xs font-semibold text-slate-700 mb-1">Hình thức tính</label>
+                        <select id="editStudentBillingType" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                            <option value="session">Theo buổi</option>
+                            <option value="hourly">Theo giờ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="editStudentRate" class="block text-xs font-semibold text-slate-700 mb-1">Đơn giá (VNĐ)</label>
+                        <input type="number" id="editStudentRate" step="5000" min="0" required class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Màu đại diện</label>
+                    <div class="flex items-center gap-2.5" id="colorPickerGroup">
+                        <button type="button" data-color="lavender" onclick="selectStudentColor('lavender')" class="color-choice w-8 h-8 rounded-full bg-lavender-500 ring-2 ring-offset-2 ring-transparent transition cursor-pointer"></button>
+                        <button type="button" data-color="mint" onclick="selectStudentColor('mint')" class="color-choice w-8 h-8 rounded-full bg-mint-500 ring-2 ring-offset-2 ring-transparent transition cursor-pointer"></button>
+                        <button type="button" data-color="peach" onclick="selectStudentColor('peach')" class="color-choice w-8 h-8 rounded-full bg-peach-500 ring-2 ring-offset-2 ring-transparent transition cursor-pointer"></button>
+                        <button type="button" data-color="skysoft" onclick="selectStudentColor('skysoft')" class="color-choice w-8 h-8 rounded-full bg-skysoft-500 ring-2 ring-offset-2 ring-transparent transition cursor-pointer"></button>
+                        <button type="button" data-color="ambersoft" onclick="selectStudentColor('ambersoft')" class="color-choice w-8 h-8 rounded-full bg-ambersoft-500 ring-2 ring-offset-2 ring-transparent transition cursor-pointer"></button>
+                    </div>
+                    <input type="hidden" id="editStudentColor" value="lavender">
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('editStudentModal')" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-sm font-medium transition cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition cursor-pointer">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 5: Chỉnh Sửa Buổi Dạy -->
+    <div id="editSessionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-800">Chỉnh sửa buổi dạy</h3>
+                <button type="button" onclick="closeModal('editSessionModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleUpdateSession(event)" class="space-y-4">
+                <input type="hidden" id="editSessionId">
+                <div>
+                    <label for="editSessionStudent" class="block text-xs font-semibold text-slate-700 mb-1">Học sinh</label>
+                    <select id="editSessionStudent" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="editSessionDate" class="block text-xs font-semibold text-slate-700 mb-1">Ngày dạy</label>
+                        <input type="date" id="editSessionDate" required class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                    <div>
+                        <label for="editSessionQuantity" class="block text-xs font-semibold text-slate-700 mb-1">Số lượng (buổi/giờ)</label>
+                        <input type="number" id="editSessionQuantity" step="0.5" min="0.5" max="24" required class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="editSessionStatus" class="block text-xs font-semibold text-slate-700 mb-1">Trạng thái dạy</label>
+                        <select id="editSessionStatus" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                            <option value="taught">Đã dạy</option>
+                            <option value="makeup">Dạy bù</option>
+                            <option value="cancelled">Nghỉ (0đ)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="editSessionPaid" class="block text-xs font-semibold text-slate-700 mb-1">Thanh toán</label>
+                        <select id="editSessionPaid" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                            <option value="unpaid">Chưa thu tiền</option>
+                            <option value="paid">Đã thu tiền</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="editSessionNotes" class="block text-xs font-semibold text-slate-700 mb-1">Nội dung bài dạy</label>
+                    <textarea id="editSessionNotes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400 resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('editSessionModal')" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-sm font-medium transition cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition cursor-pointer">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 6: Tin Nhắn Báo Học Phí Gửi Phụ Huynh -->
+    <div id="invoiceMessageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Tin nhắn báo học phí</h3>
+                    <p class="text-xs text-slate-500">Sao chép và gửi qua Zalo / Messenger cho phụ huynh</p>
+                </div>
+                <button type="button" onclick="closeModal('invoiceMessageModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 bg-cream-50 p-1.5 rounded-2xl border border-cream-200">
+                <button type="button" id="invoiceScopeUnpaid" onclick="switchInvoiceScope('unpaid')" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition cursor-pointer">Chỉ các buổi chưa thu</button>
+                <button type="button" id="invoiceScopeAll" onclick="switchInvoiceScope('all')" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition cursor-pointer">Tất cả buổi trong kỳ</button>
+            </div>
+
+            <div>
+                <textarea id="invoicePreviewText" rows="9" readonly class="w-full p-4 rounded-2xl bg-cream-50 border border-cream-200 text-xs sm:text-sm text-slate-700 leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="closeModal('invoiceMessageModal')" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-sm font-medium transition cursor-pointer">Đóng</button>
+                <button type="button" onclick="copyTextFromElement('invoicePreviewText', 'Đã sao chép tin nhắn báo học phí!')" class="px-5 py-2.5 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    <span>Sao chép tin nhắn</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Nhập CSV & Sao Lưu / Khôi Phục JSON -->
+    <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Nhập CSV & Sao lưu JSON</h3>
+                    <p class="text-xs text-slate-500">Nạp bảng kê Excel (.csv) hoặc sao lưu toàn bộ sổ tay</p>
+                </div>
+                <button type="button" onclick="closeModal('backupModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <label class="w-full py-3 px-4 rounded-2xl bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Nhập bảng kê từ file Excel (.CSV)</span>
+                    <input type="file" id="importCsvInput" accept=".csv" onchange="importFromCSVFile(event)" class="hidden">
+                </label>
+
+                <button type="button" onclick="downloadBackupJSON()" class="w-full py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Tải file sao lưu toàn bộ (.JSON)</span>
+                </button>
+
+                <label class="w-full py-3 px-4 rounded-2xl bg-cream-100 hover:bg-cream-200 border border-cream-200 text-slate-700 text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                    <span>Khôi phục từ file sao lưu (.JSON)</span>
+                    <input type="file" id="restoreJsonInput" accept=".json" onchange="restoreBackupJSON(event)" class="hidden">
+                </label>
+            </div>
+
+            <div class="pt-2 border-t border-cream-100 flex items-center justify-between">
+                <button type="button" onclick="confirmResetDefaultNovember()" class="text-xs font-semibold text-peach-600 hover:underline cursor-pointer">Khôi phục dữ liệu mẫu T11/2026</button>
+                <button type="button" onclick="closeModal('backupModal')" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-xs font-semibold transition cursor-pointer">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Đồng Bộ Đa Thiết Bị (Link Nhanh & Firebase REST API) -->
+    <div id="syncRoomModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Đồng bộ dữ liệu nhiều máy</h3>
+                    <p class="text-xs text-slate-500">Chuyển dữ liệu sang điện thoại/máy tính qua Link nhanh hoặc Firebase</p>
+                </div>
+                <button type="button" onclick="closeModal('syncRoomModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-cream-100 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Cách 1: Link đồng bộ nhanh 1 chạm (Không cần tài khoản) -->
+            <div class="p-4 rounded-2xl bg-lavender-50/70 border border-lavender-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-lavender-800">⚡ Cách 1: Tạo Link đồng bộ nhanh (1 chạm)</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-lavender-600 border border-lavender-200">Khuyên dùng</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Đóng gói toàn bộ dữ liệu (3 học sinh, lịch cố định tối các thứ, 14 buổi dạy) thành đường link. Mở link này trên máy khác là tự động nạp dữ liệu ngay.
+                </p>
+                <button type="button" onclick="generateAndCopySyncLink()" class="w-full py-2.5 px-4 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white text-xs font-semibold transition flex items-center justify-center gap-2 shadow-xs cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    <span>Tạo & Sao chép Link đồng bộ</span>
+                </button>
+            </div>
+
+            <!-- Cách 2: Đồng bộ đám mây tự động qua Firebase Realtime Database REST API -->
+            <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-800">☁️ Cách 2: Đồng bộ Firebase Realtime DB (REST API)</span>
+                    <span id="fbRestBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-500 border border-cream-200">Chưa kết nối</span>
+                </div>
+                <div>
+                    <label for="fbDbUrlInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Firebase Database URL</label>
+                    <input type="url" id="fbDbUrlInput" placeholder="https://ten-project-default-rtdb.firebaseio.com" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="fbRoomInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Mã phòng dùng chung</label>
+                        <input type="text" id="fbRoomInput" placeholder="VD: GIASU-2026" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-xs font-bold uppercase text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                    <div>
+                        <label for="fbSecretInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Database Secret / Auth (Nếu có)</label>
+                        <input type="password" id="fbSecretInput" placeholder="Để trống nếu public" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button type="button" onclick="disconnectFirebaseRest()" class="text-xs font-semibold text-peach-600 hover:underline cursor-pointer">Ngắt kết nối</button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="pullFromFirebaseRest()" class="px-3 py-2 rounded-xl bg-white hover:bg-cream-100 border border-cream-200 text-xs font-semibold text-slate-700 transition cursor-pointer">⬇️ Tải về</button>
+                        <button type="button" onclick="connectAndPushFirebaseRest()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">Kết nối & Đẩy lên</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button type="button" onclick="closeModal('syncRoomModal')" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-xs font-semibold transition cursor-pointer">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 9: Xác Nhận Hành Động -->
+    <div id="confirmActionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-cream-200 shadow-xl modal-animate space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-peach-50 text-peach-600 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" class="text-base font-bold text-slate-800">Xác nhận</h3>
+                    <p id="confirmModalDesc" class="text-xs text-slate-600 mt-1 leading-relaxed">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('confirmActionModal')" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-xs font-semibold transition cursor-pointer">Hủy bỏ</button>
+                <button type="button" id="confirmModalBtn" class="px-4 py-2 rounded-xl bg-peach-600 hover:bg-peach-700 text-white text-xs font-semibold transition cursor-pointer">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // =========================================================================
+        // 1. KHAI BÁO TOÀN BỘ HÀM TIỆN ÍCH Ở ĐẦU FILE (AN TOÀN TUYỆT ĐỐI)
+        // =========================================================================
+        function getCurrentYearMonth() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            return `${y}-${m}`;
+        }
+
+        function formatCurrency(amount) {
+            const num = Math.round(Number(amount) || 0);
+            return num.toLocaleString('vi-VN') + ' đ';
+        }
+
+        function formatDateVN(dateStr) {
+            if (!dateStr || typeof dateStr !== 'string') return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function formatShortDate(dateStr) {
+            if (!dateStr || typeof dateStr !== 'string') return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}`;
+        }
+
+        function getDayOfWeekLabel(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return '';
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            const days = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+            return days[d.getDay()] || '';
+        }
+
+        function toLocalDateStr(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseLocalDate(dateStr) {
+            const parts = String(dateStr || '').split('-');
+            if (parts.length !== 3) return new Date();
+            return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        }
+
+        function timeToMinutes(timeStr) {
+            const parts = String(timeStr || '00:00').split(':');
+            return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+        }
+
+        function calcDurationHours(startTime, endTime) {
+            const diff = timeToMinutes(endTime) - timeToMinutes(startTime);
+            if (diff <= 0) return 1;
+            return Math.round((diff / 60) * 2) / 2 || 0.5;
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getWeekMonday(dateObj) {
+            const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+            const day = d.getDay(); // 0=CN, 1=T2..6=T7
+            const diffToMon = day === 0 ? -6 : 1 - day;
+            d.setDate(d.getDate() + diffToMon);
+            return d;
+        }
+
+        function getWeekKeyFromDateStr(dateStr) {
+            return toLocalDateStr(getWeekMonday(parseLocalDate(dateStr)));
+        }
+
+        // =========================================================================
+        // 2. HẰNG SỐ, BẢNG MÀU & DỮ LIỆU MẶC ĐỊNH THÁNG 11/2026
+        // =========================================================================
+        const STORAGE_KEY_STUDENTS = 'tutor_app_students_v3';
+        const STORAGE_KEY_SESSIONS = 'tutor_app_sessions_v3';
+        const STORAGE_KEY_SCHEDULE = 'tutor_app_schedule_v3';
+        const STORAGE_KEY_FB_REST = 'tutor_app_fb_rest_v1';
+
+        const DAYS_ORDERED = [
+            { day: 1, short: 'T2', label: 'Thứ 2' },
+            { day: 2, short: 'T3', label: 'Thứ 3' },
+            { day: 3, short: 'T4', label: 'Thứ 4' },
+            { day: 4, short: 'T5', label: 'Thứ 5' },
+            { day: 5, short: 'T6', label: 'Thứ 6' },
+            { day: 6, short: 'T7', label: 'Thứ 7' },
+            { day: 0, short: 'CN', label: 'Chủ Nhật' }
+        ];
+
+        const PERIODS_CONFIG = [
+            { id: 'evening', label: 'Buổi Tối', icon: '🌙', hint: 'Lịch dạy tối chính', primary: true },
+            { id: 'afternoon', label: 'Buổi Chiều', icon: '🌤️', hint: 'Chiều / Cuối tuần', primary: false },
+            { id: 'morning', label: 'Buổi Sáng', icon: '☀️', hint: 'Sáng / Cuối tuần', primary: false }
+        ];
+
+        const COLOR_THEMES = {
+            lavender: {
+                bgSoft: 'bg-lavender-50',
+                border: 'border-lavender-200',
+                badgeBg: 'bg-lavender-100',
+                badgeText: 'text-lavender-700',
+                dot: 'bg-lavender-500',
+                btn: 'bg-lavender-600 hover:bg-lavender-700 text-white'
+            },
+            mint: {
+                bgSoft: 'bg-mint-50',
+                border: 'border-mint-200',
+                badgeBg: 'bg-mint-100',
+                badgeText: 'text-mint-700',
+                dot: 'bg-mint-500',
+                btn: 'bg-mint-600 hover:bg-mint-700 text-white'
+            },
+            peach: {
+                bgSoft: 'bg-peach-50',
+                border: 'border-peach-200',
+                badgeBg: 'bg-peach-100',
+                badgeText: 'text-peach-700',
+                dot: 'bg-peach-500',
+                btn: 'bg-peach-600 hover:bg-peach-700 text-white'
+            },
+            skysoft: {
+                bgSoft: 'bg-skysoft-50',
+                border: 'border-skysoft-200',
+                badgeBg: 'bg-skysoft-100',
+                badgeText: 'text-skysoft-700',
+                dot: 'bg-skysoft-500',
+                btn: 'bg-skysoft-600 hover:bg-skysoft-700 text-white'
+            },
+            ambersoft: {
+                bgSoft: 'bg-ambersoft-50',
+                border: 'border-ambersoft-200',
+                badgeBg: 'bg-ambersoft-100',
+                badgeText: 'text-ambersoft-700',
+                dot: 'bg-ambersoft-500',
+                btn: 'bg-ambersoft-600 hover:bg-ambersoft-700 text-white'
+            }
+        };
+
+        // 3 học sinh mặc định từ bảng kê tháng 11/2026
+        const DEFAULT_STUDENTS = [
+            {
+                id: 'stu_ngan',
+                name: 'Con cô Ngân',
+                subject: 'Tiếng Anh 7',
+                billingType: 'hourly',
+                rate: 100000,
+                color: 'lavender'
+            },
+            {
+                id: 'stu_linh',
+                name: 'Ngọc Linh',
+                subject: 'Tiếng Anh lớp 7 & Văn 7',
+                billingType: 'session',
+                rate: 120000,
+                color: 'mint'
+            },
+            {
+                id: 'stu_dang',
+                name: 'Đăng',
+                subject: 'Tiếng Anh 8',
+                billingType: 'session',
+                rate: 120000,
+                color: 'skysoft'
+            }
+        ];
+
+        // Lịch cố định theo từng học sinh & tối các thứ trong tuần
+        const DEFAULT_SCHEDULE = [
+            // Con cô Ngân: Tối T2 & Tối T5 (19:30 - 20:30)
+            { id: 'sch_1', studentId: 'stu_ngan', dayOfWeek: 1, period: 'evening', startTime: '19:30', endTime: '20:30', mode: 'home', recurring: true, weekKey: '', note: '' },
+            { id: 'sch_2', studentId: 'stu_ngan', dayOfWeek: 4, period: 'evening', startTime: '19:30', endTime: '20:30', mode: 'home', recurring: true, weekKey: '', note: '' },
+            // Ngọc Linh: Tối T2 & Tối T4 (20:35 - 22:00)
+            { id: 'sch_3', studentId: 'stu_linh', dayOfWeek: 1, period: 'evening', startTime: '20:35', endTime: '22:00', mode: 'home', recurring: true, weekKey: '', note: '' },
+            { id: 'sch_4', studentId: 'stu_linh', dayOfWeek: 3, period: 'evening', startTime: '20:35', endTime: '22:00', mode: 'home', recurring: true, weekKey: '', note: '' },
+            // Đăng: Tối T3 & Tối T6 (19:30 - 21:00)
+            { id: 'sch_5', studentId: 'stu_dang', dayOfWeek: 2, period: 'evening', startTime: '19:30', endTime: '21:00', mode: 'home', recurring: true, weekKey: '', note: '' },
+            { id: 'sch_6', studentId: 'stu_dang', dayOfWeek: 5, period: 'evening', startTime: '19:30', endTime: '21:00', mode: 'home', recurring: true, weekKey: '', note: '' }
+        ];
+
+        // 14 buổi dạy thực tế tháng 11/2026 (Tổng 1.680.000đ chưa thu tiền)
+        const DEFAULT_SESSIONS = [
+            { id: 'ses_01', studentId: 'stu_ngan', date: '2026-11-01', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_02', studentId: 'stu_ngan', date: '2026-11-02', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_03', studentId: 'stu_ngan', date: '2026-11-05', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_04', studentId: 'stu_linh', date: '2026-11-16', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_05', studentId: 'stu_dang', date: '2026-11-17', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_06', studentId: 'stu_linh', date: '2026-11-18', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_07', studentId: 'stu_ngan', date: '2026-11-22', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_08', studentId: 'stu_dang', date: '2026-11-22', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_09', studentId: 'stu_linh', date: '2026-11-23', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_10', studentId: 'stu_linh', date: '2026-11-26', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_11', studentId: 'stu_dang', date: '2026-11-27', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_12', studentId: 'stu_ngan', date: '2026-11-28', quantity: 2, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_13', studentId: 'stu_linh', date: '2026-11-28', quantity: 1, status: 'taught', isPaid: false, notes: '' },
+            { id: 'ses_14', studentId: 'stu_dang', date: '2026-11-28', quantity: 1, status: 'taught', isPaid: false, notes: '' }
+        ];
+
+        // =========================================================================
+        // 3. STATE ỨNG DỤNG & QUẢN LÝ LƯU TRỮ
+        // =========================================================================
+        let activeTab = 'finance'; // 'finance' | 'tkb'
+        let students = [];
+        let sessions = [];
+        let scheduleItems = [];
+
+        let selectedMonth = '2026-11';
+        let filterStudentId = 'all';
+        let filterPayment = 'all';
+
+        let tkbWeekOffset = 0; // 0 = tuần chứa ngày 28/11/2026 hoặc hiện tại
+        let tkbDayFilter = 'all'; // 'all' | '1' | '2' | '3' | '4' | '5' | '6' | '0'
+        let showDaytimeRows = false; // Mở rộng Sáng / Chiều khi cần
+
+        // State tạm trong Modal Chỉnh lịch cố định theo học sinh
+        let modalFixedDaysMap = {}; // { [dayOfWeek]: { startTime, endTime } }
+
+        let currentInvoiceStudentId = null;
+        let currentInvoiceScope = 'unpaid';
+        let fbRestConfig = null; // { dbUrl, roomCode, secret }
+
+        function loadData() {
+            try {
+                // Kiểm tra dữ liệu chia sẻ qua URL hash (#sync=...)
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#sync=')) {
+                    const encoded = hash.slice(6);
+                    const jsonStr = decodeURIComponent(escape(atob(encoded)));
+                    const parsed = JSON.parse(jsonStr);
+                    if (parsed && Array.isArray(parsed.students)) {
+                        students = parsed.students;
+                        sessions = Array.isArray(parsed.sessions) ? parsed.sessions : [];
+                        scheduleItems = Array.isArray(parsed.scheduleItems) ? parsed.scheduleItems : [];
+                        persistAllLocal();
+                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                        setTimeout(() => showToast('Đã nhận dữ liệu đồng bộ từ đường link!'), 300);
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('Lỗi giải mã link đồng bộ:', e);
+            }
+
+            try {
+                const rawStu = localStorage.getItem(STORAGE_KEY_STUDENTS);
+                const rawSes = localStorage.getItem(STORAGE_KEY_SESSIONS);
+                const rawSch = localStorage.getItem(STORAGE_KEY_SCHEDULE);
+                const rawFb = localStorage.getItem(STORAGE_KEY_FB_REST);
+
+                students = rawStu ? JSON.parse(rawStu) : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+                sessions = rawSes ? JSON.parse(rawSes) : JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+                scheduleItems = rawSch ? JSON.parse(rawSch) : JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+
+                if (!rawStu || !rawSes || !rawSch) {
+                    persistAllLocal();
+                }
+
+                if (rawFb) {
+                    fbRestConfig = JSON.parse(rawFb);
+                }
+            } catch (e) {
+                console.error('Lỗi đọc localStorage:', e);
+                students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+                sessions = JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+                scheduleItems = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+            }
+        }
+
+        function persistAllLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
+                localStorage.setItem(STORAGE_KEY_SESSIONS, JSON.stringify(sessions));
+                localStorage.setItem(STORAGE_KEY_SCHEDULE, JSON.stringify(scheduleItems));
+            } catch (e) {
+                console.error('Lỗi lưu localStorage:', e);
+            }
+        }
+
+        function saveStudents() {
+            persistAllLocal();
+            autoPushFirebaseRest();
+        }
+
+        function saveSessions() {
+            persistAllLocal();
+            autoPushFirebaseRest();
+        }
+
+        function saveSchedule() {
+            persistAllLocal();
+            autoPushFirebaseRest();
+        }
+
+        function getStudentById(id) {
+            return students.find(s => s.id === id) || null;
+        }
+
+        function calculateSessionFee(session, student) {
+            if (!session || !student || session.status === 'cancelled') return 0;
+            return (Number(session.quantity) || 0) * (Number(student.rate) || 0);
+        }
+
+        // =========================================================================
+        // 4. ĐIỀU HƯỚNG TAB & RENDER CHUNG
+        // =========================================================================
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const viewFinance = document.getElementById('viewFinance');
+            const viewTkb = document.getElementById('viewTkb');
+            const btnFinance = document.getElementById('tabBtnFinance');
+            const btnTkb = document.getElementById('tabBtnTkb');
+
+            if (tabName === 'finance') {
+                viewFinance.classList.remove('hidden');
+                viewTkb.classList.add('hidden');
+                btnFinance.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-800 shadow-2xs cursor-pointer';
+                btnTkb.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-500 hover:text-slate-700 cursor-pointer';
+            } else {
+                viewFinance.classList.add('hidden');
+                viewTkb.classList.remove('hidden');
+                btnTkb.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-800 shadow-2xs cursor-pointer';
+                btnFinance.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-500 hover:text-slate-700 cursor-pointer';
+                renderTkbSection();
+            }
+        }
+
+        function renderAll() {
+            populateStudentSelects();
+            updateFormUnitHint();
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+            renderTkbSection();
+            updateSyncStatusBadge();
+        }
+
+        function populateStudentSelects() {
+            const selects = [
+                'sessionStudent',
+                'editSessionStudent',
+                'fixedStudentSelect',
+                'makeupStudentSelect'
+            ];
+            selects.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const currentVal = el.value;
+                el.innerHTML = students.map(s => `<option value="${s.id}">${escapeHTML(s.name)} (${escapeHTML(s.subject)})</option>`).join('');
+                if (currentVal && students.some(s => s.id === currentVal)) {
+                    el.value = currentVal;
+                }
+            });
+
+            const filterEl = document.getElementById('filterStudentSelect');
+            if (filterEl) {
+                const cur = filterEl.value;
+                filterEl.innerHTML = `<option value="all">Tất cả học sinh</option>` +
+                    students.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+                filterEl.value = cur || 'all';
+            }
+        }
+
+        // =========================================================================
+        // 5. TAB 1: TÍNH TIỀN & NHẬT KÝ BUỔI DẠY
+        // =========================================================================
+        function getSessionsInPeriod() {
+            if (!selectedMonth) return [...sessions];
+            return sessions.filter(s => s.date && s.date.startsWith(selectedMonth));
+        }
+
+        function handleMonthChange(val) {
+            selectedMonth = val;
+            document.getElementById('btnAllMonths').classList.remove('bg-slate-800', 'text-white');
+            document.getElementById('btnAllMonths').classList.add('bg-white', 'text-slate-600');
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+        }
+
+        function resetMonthToDefault() {
+            selectedMonth = '2026-11';
+            document.getElementById('monthFilter').value = '2026-11';
+            document.getElementById('btnAllMonths').classList.remove('bg-slate-800', 'text-white');
+            document.getElementById('btnAllMonths').classList.add('bg-white', 'text-slate-600');
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+        }
+
+        function showAllMonths() {
+            selectedMonth = '';
+            document.getElementById('monthFilter').value = '';
+            document.getElementById('btnAllMonths').classList.remove('bg-white', 'text-slate-600');
+            document.getElementById('btnAllMonths').classList.add('bg-slate-800', 'text-white');
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+        }
+
+        function handleFilterChange() {
+            filterStudentId = document.getElementById('filterStudentSelect').value;
+            filterPayment = document.getElementById('filterPaymentSelect').value;
+            renderSessions();
+        }
+
+        function updateGlobalSummary() {
+            const periodSessions = getSessionsInPeriod();
+            let unpaidTotal = 0;
+            let paidTotal = 0;
+            let taughtCount = 0;
+
+            periodSessions.forEach(ses => {
+                const stu = getStudentById(ses.studentId);
+                if (!stu) return;
+                const fee = calculateSessionFee(ses, stu);
+                if (ses.status !== 'cancelled') taughtCount += 1;
+                if (ses.isPaid) paidTotal += fee;
+                else unpaidTotal += fee;
+            });
+
+            document.getElementById('totalUnpaidAmount').textContent = formatCurrency(unpaidTotal);
+            document.getElementById('totalPaidAmount').textContent = formatCurrency(paidTotal);
+            document.getElementById('totalSessionsCount').textContent = `${taughtCount} buổi`;
+
+            const monthLabelEl = document.getElementById('summaryMonthLabel');
+            if (selectedMonth) {
+                const [y, m] = selectedMonth.split('-');
+                monthLabelEl.textContent = `Tổng hợp học phí tháng ${m}/${y}`;
+            } else {
+                monthLabelEl.textContent = 'Tổng hợp học phí tất cả các tháng';
+            }
+
+            const unpaidSessionsTotal = sessions.filter(s => !s.isPaid && s.status !== 'cancelled').length;
+            const badge = document.getElementById('unpaidBadgeHeader');
+            if (unpaidSessionsTotal > 0) {
+                badge.textContent = unpaidSessionsTotal;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function getStudentFixedScheduleText(studentId) {
+            const items = scheduleItems
+                .filter(it => it.studentId === studentId && it.recurring)
+                .sort((a, b) => {
+                    const orderA = a.dayOfWeek === 0 ? 7 : a.dayOfWeek;
+                    const orderB = b.dayOfWeek === 0 ? 7 : b.dayOfWeek;
+                    return orderA - orderB;
+                });
+
+            if (items.length === 0) return 'Chưa xếp lịch cố định';
+
+            const grouped = {};
+            items.forEach(it => {
+                const dayObj = DAYS_ORDERED.find(d => d.day === it.dayOfWeek);
+                const dayShort = dayObj ? dayObj.short : '';
+                const pLabel = it.period === 'evening' ? 'Tối' : (it.period === 'afternoon' ? 'Chiều' : 'Sáng');
+                const key = `${pLabel} (${it.startTime}-${it.endTime})`;
+                if (!grouped[key]) grouped[key] = [];
+                grouped[key].push(dayShort);
+            });
+
+            return Object.entries(grouped)
+                .map(([slot, days]) => `${slot.split(' ')[0]} ${days.join(', ')} • ${slot.split(' ')[1].replace(/[()]/g, '')}`)
+                .join(' | ');
+        }
+
+        function renderStudents() {
+            const grid = document.getElementById('studentsGrid');
+            const periodSessions = getSessionsInPeriod();
+
+            grid.innerHTML = students.map(stu => {
+                const theme = COLOR_THEMES[stu.color] || COLOR_THEMES.lavender;
+                const unitText = stu.billingType === 'hourly' ? 'giờ' : 'buổi';
+
+                const stuSessions = periodSessions.filter(s => s.studentId === stu.id && s.status !== 'cancelled');
+                let totalQty = 0;
+                let unpaidAmount = 0;
+                let paidAmount = 0;
+
+                stuSessions.forEach(s => {
+                    const qty = Number(s.quantity) || 0;
+                    totalQty += qty;
+                    const fee = calculateSessionFee(s, stu);
+                    if (s.isPaid) paidAmount += fee;
+                    else unpaidAmount += fee;
+                });
+
+                const fixedSummary = getStudentFixedScheduleText(stu.id);
+
+                return `
+                <article class="bg-white rounded-3xl p-5 border border-cream-200 shadow-xs flex flex-col justify-between gap-4 hover:border-slate-300 transition">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-2xl ${theme.bgSoft} ${theme.border} border flex items-center justify-center font-extrabold text-base text-slate-800 shrink-0">
+                                    ${escapeHTML(stu.name.charAt(0).toUpperCase())}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-base font-bold text-slate-800 truncate">${escapeHTML(stu.name)}</h3>
+                                    <p class="text-xs text-slate-500 truncate">${escapeHTML(stu.subject)}</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openEditStudentModal('${stu.id}')" class="p-2 rounded-xl bg-cream-50 hover:bg-cream-100 text-slate-500 hover:text-slate-800 transition shrink-0 cursor-pointer" title="Sửa hồ sơ học sinh">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg ${theme.badgeBg} ${theme.badgeText} text-[11px] font-semibold">
+                                ${formatCurrency(stu.rate)} / ${unitText}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-cream-100 text-slate-600 text-[11px] font-medium">
+                                ${stuSessions.length} buổi (${totalQty} ${unitText})
+                            </span>
+                        </div>
+
+                        <div class="px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-[11px] text-slate-600 flex items-center justify-between gap-2">
+                            <span class="truncate">📌 ${escapeHTML(fixedSummary)}</span>
+                            <button type="button" onclick="switchTab('tkb'); openFixedScheduleModal('${stu.id}')" class="text-lavender-600 font-bold shrink-0 hover:underline cursor-pointer">Sửa lịch</button>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl ${theme.bgSoft} border ${theme.border} space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-600 font-medium">Chưa thu:</span>
+                                <span class="text-base font-extrabold ${unpaidAmount > 0 ? 'text-peach-600' : 'text-slate-700'}">${formatCurrency(unpaidAmount)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                <span>Đã thu:</span>
+                                <span class="font-semibold text-mint-700">${formatCurrency(paidAmount)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="confirmMarkAllPaid('${stu.id}')" ${unpaidAmount === 0 ? 'disabled' : ''} class="py-2 px-3 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 ${unpaidAmount > 0 ? 'bg-mint-600 hover:bg-mint-700 text-white shadow-2xs cursor-pointer' : 'bg-cream-100 text-slate-400 cursor-not-allowed'}">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Thu đủ tiền</span>
+                        </button>
+                        <button type="button" onclick="openInvoiceModal('${stu.id}')" class="py-2 px-3 rounded-xl bg-white hover:bg-cream-100 border border-cream-200 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <svg class="w-3.5 h-3.5 text-lavender-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                            <span>Báo học phí</span>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function updateFormUnitHint() {
+            const stuId = document.getElementById('sessionStudent').value;
+            const stu = getStudentById(stuId);
+            const qty = Number(document.getElementById('sessionQuantity').value) || 0;
+            const status = document.getElementById('sessionStatus').value;
+
+            if (!stu) return;
+            const unitLabel = stu.billingType === 'hourly' ? 'giờ' : 'buổi';
+            document.getElementById('formUnitLabel').textContent = unitLabel;
+
+            const est = status === 'cancelled' ? 0 : qty * stu.rate;
+            document.getElementById('formEstimatedFee').textContent = formatCurrency(est);
+        }
+
+        function setQuickQty(val) {
+            document.getElementById('sessionQuantity').value = val;
+            updateFormUnitHint();
+        }
+
+        function handleAddSession(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('sessionStudent').value;
+            const date = document.getElementById('sessionDate').value;
+            const quantity = parseFloat(document.getElementById('sessionQuantity').value) || 1;
+            const status = document.getElementById('sessionStatus').value;
+            const isPaid = document.getElementById('sessionPaid').value === 'paid';
+            const notes = document.getElementById('sessionNotes').value.trim();
+
+            if (!studentId || !date) return;
+
+            const newSession = {
+                id: 'ses_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                studentId,
+                date,
+                quantity,
+                status,
+                isPaid,
+                notes
+            };
+
+            sessions.unshift(newSession);
+            saveSessions();
+
+            document.getElementById('sessionNotes').value = '';
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+            renderTkbSection();
+            showToast('Đã lưu buổi dạy mới!');
+        }
+
+        function renderSessions() {
+            const tbody = document.getElementById('sessionsTableBody');
+            const mobileList = document.getElementById('sessionsMobileList');
+            const emptyState = document.getElementById('emptySessionsState');
+
+            let filtered = getSessionsInPeriod();
+            if (filterStudentId !== 'all') {
+                filtered = filtered.filter(s => s.studentId === filterStudentId);
+            }
+            if (filterPayment === 'paid') {
+                filtered = filtered.filter(s => s.isPaid);
+            } else if (filterPayment === 'unpaid') {
+                filtered = filtered.filter(s => !s.isPaid);
+            }
+
+            filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                mobileList.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(ses => {
+                const stu = getStudentById(ses.studentId);
+                if (!stu) return '';
+                const theme = COLOR_THEMES[stu.color] || COLOR_THEMES.lavender;
+                const unitText = stu.billingType === 'hourly' ? 'giờ' : 'buổi';
+                const fee = calculateSessionFee(ses, stu);
+                const dayLabel = getDayOfWeekLabel(ses.date);
+
+                const statusBadge = ses.status === 'makeup'
+                    ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-skysoft-100 text-skysoft-700 text-[10px] font-semibold">Dạy bù</span>'
+                    : (ses.status === 'cancelled'
+                        ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-semibold">Nghỉ</span>'
+                        : '');
+
+                const paidBtnClass = ses.isPaid
+                    ? 'bg-mint-100 text-mint-700 hover:bg-mint-200 border-mint-200'
+                    : 'bg-peach-50 text-peach-700 hover:bg-peach-100 border-peach-200';
+
+                return `
+                <tr class="hover:bg-cream-50/70 transition">
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="font-semibold text-slate-800">${formatDateVN(ses.date)}</div>
+                        <div class="text-[11px] text-slate-400">${dayLabel}</div>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl ${theme.badgeBg} ${theme.badgeText} text-xs font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>
+                            ${escapeHTML(stu.name)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-xs font-medium text-slate-700">
+                        ${ses.quantity} ${unitText}${statusBadge}
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-600 max-w-xs truncate" title="${escapeHTML(ses.notes)}">
+                        ${ses.notes ? escapeHTML(ses.notes) : '<span class="text-slate-300 italic">Không có ghi chú</span>'}
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-right font-bold text-slate-800">
+                        ${formatCurrency(fee)}
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-center">
+                        <button type="button" onclick="toggleSessionPaid('${ses.id}')" class="px-2.5 py-1 rounded-xl border text-[11px] font-bold transition cursor-pointer ${paidBtnClass}">
+                            ${ses.isPaid ? '✓ Đã thu' : 'Chưa thu'}
+                        </button>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-right">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button" onclick="openEditSessionModal('${ses.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-cream-100 transition cursor-pointer" title="Sửa">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button type="button" onclick="confirmDeleteSession('${ses.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-peach-600 hover:bg-peach-50 transition cursor-pointer" title="Xóa">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            mobileList.innerHTML = filtered.map(ses => {
+                const stu = getStudentById(ses.studentId);
+                if (!stu) return '';
+                const theme = COLOR_THEMES[stu.color] || COLOR_THEMES.lavender;
+                const unitText = stu.billingType === 'hourly' ? 'giờ' : 'buổi';
+                const fee = calculateSessionFee(ses, stu);
+                const dayLabel = getDayOfWeekLabel(ses.date);
+                const paidBtnClass = ses.isPaid
+                    ? 'bg-mint-100 text-mint-700 border-mint-200'
+                    : 'bg-peach-50 text-peach-700 border-peach-200';
+
+                return `
+                <div class="p-4 rounded-2xl bg-cream-50/60 border border-cream-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl ${theme.badgeBg} ${theme.badgeText} text-xs font-bold">
+                            ${escapeHTML(stu.name)}
+                        </span>
+                        <span class="text-xs font-semibold text-slate-600">${dayLabel}, ${formatDateVN(ses.date)}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-slate-600">
+                        <span>Thời lượng: <strong>${ses.quantity} ${unitText}</strong></span>
+                        <span class="text-sm font-extrabold text-slate-800">${formatCurrency(fee)}</span>
+                    </div>
+                    ${ses.notes ? `<p class="text-xs text-slate-500 bg-white p-2 rounded-xl border border-cream-200">${escapeHTML(ses.notes)}</p>` : ''}
+                    <div class="flex items-center justify-between pt-1">
+                        <button type="button" onclick="toggleSessionPaid('${ses.id}')" class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer ${paidBtnClass}">
+                            ${ses.isPaid ? '✓ Đã thu tiền' : 'Chưa thu tiền'}
+                        </button>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="openEditSessionModal('${ses.id}')" class="p-2 rounded-xl bg-white border border-cream-200 text-slate-600 cursor-pointer">Sửa</button>
+                            <button type="button" onclick="confirmDeleteSession('${ses.id}')" class="p-2 rounded-xl bg-white border border-cream-200 text-peach-600 cursor-pointer">Xóa</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleSessionPaid(sessionId) {
+            const ses = sessions.find(s => s.id === sessionId);
+            if (!ses) return;
+            ses.isPaid = !ses.isPaid;
+            saveSessions();
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+            showToast(ses.isPaid ? 'Đã đánh dấu thu tiền!' : 'Đã chuyển sang chưa thu tiền');
+        }
+
+        function confirmMarkAllPaid(studentId) {
+            const stu = getStudentById(studentId);
+            if (!stu) return;
+            openConfirmModal(
+                'Xác nhận thu đủ học phí',
+                `Đánh dấu tất cả buổi dạy chưa thu của ${stu.name} trong kỳ đang chọn là ĐÃ THU TIỀN?`,
+                () => {
+                    const periodIds = new Set(getSessionsInPeriod().map(s => s.id));
+                    sessions.forEach(s => {
+                        if (s.studentId === studentId && periodIds.has(s.id) && !s.isPaid) {
+                            s.isPaid = true;
+                        }
+                    });
+                    saveSessions();
+                    renderStudents();
+                    renderSessions();
+                    updateGlobalSummary();
+                    showToast(`Đã thu đủ học phí của ${stu.name}!`);
+                }
+            );
+        }
+
+        function confirmDeleteSession(sessionId) {
+            openConfirmModal(
+                'Xóa buổi dạy',
+                'Bạn có chắc chắn muốn xóa buổi dạy này khỏi nhật ký tính tiền?',
+                () => {
+                    sessions = sessions.filter(s => s.id !== sessionId);
+                    saveSessions();
+                    renderStudents();
+                    renderSessions();
+                    updateGlobalSummary();
+                    renderTkbSection();
+                    showToast('Đã xóa buổi dạy');
+                }
+            );
+        }
+
+        // =========================================================================
+        // 6. TAB 2: THỜI KHÓA BIỂU (TKB) - LỊCH CỐ ĐỊNH THEO TÊN & TỐI CÁC THỨ
+        // =========================================================================
+        function getActiveWeekDates() {
+            // Mặc định tuần 0 lấy tuần cuối tháng 11/2026 (23/11 - 29/11/2026) để khớp dữ liệu mẫu,
+            // hoặc nếu người dùng đang ở tháng khác thì vẫn chuyển tuần mượt mà
+            const baseDate = new Date(2026, 10, 28); // 28/11/2026 (Thứ 7)
+            const mon = getWeekMonday(baseDate);
+            mon.setDate(mon.getDate() + tkbWeekOffset * 7);
+
+            const weekDays = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+                const dayNum = d.getDay();
+                const dayMeta = DAYS_ORDERED.find(x => x.day === dayNum);
+                weekDays.push({
+                    dayOfWeek: dayNum,
+                    short: dayMeta.short,
+                    label: dayMeta.label,
+                    dateStr: toLocalDateStr(d),
+                    shortDate: formatShortDate(toLocalDateStr(d))
+                });
+            }
+            return {
+                weekKey: weekDays[0].dateStr,
+                days: weekDays
+            };
+        }
+
+        function changeTkbWeek(delta) {
+            tkbWeekOffset += delta;
+            renderTkbSection();
+        }
+
+        function resetTkbWeek() {
+            tkbWeekOffset = 0;
+            renderTkbSection();
+        }
+
+        function setTkbDayFilter(dayVal) {
+            tkbDayFilter = dayVal;
+            ['all', '1', '2', '3', '4', '5', '6', '0'].forEach(k => {
+                const btn = document.getElementById(`tkbFilterDay_${k}`);
+                if (!btn) return;
+                if (k === dayVal) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white shrink-0 transition cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-cream-200 text-slate-600 shrink-0 transition cursor-pointer';
+                }
+            });
+            renderTkbBoard();
+        }
+
+        function toggleDaytimeRows() {
+            showDaytimeRows = !showDaytimeRows;
+            renderTkbBoard();
+        }
+
+        function renderTkbSection() {
+            renderFixedStudentsSummaryCards();
+            renderTkbBoard();
+        }
+
+        // Render 3 thẻ tóm tắt lịch cố định theo từng học sinh ở đầu tab TKB
+        function renderFixedStudentsSummaryCards() {
+            const container = document.getElementById('fixedStudentsSummaryGrid');
+            if (!container) return;
+
+            container.innerHTML = students.map(stu => {
+                const theme = COLOR_THEMES[stu.color] || COLOR_THEMES.lavender;
+                const fixedList = scheduleItems
+                    .filter(it => it.studentId === stu.id && it.recurring)
+                    .sort((a, b) => {
+                        const oA = a.dayOfWeek === 0 ? 7 : a.dayOfWeek;
+                        const oB = b.dayOfWeek === 0 ? 7 : b.dayOfWeek;
+                        return oA - oB;
+                    });
+
+                const pillsHtml = fixedList.length > 0
+                    ? fixedList.map(it => {
+                        const dObj = DAYS_ORDERED.find(d => d.day === it.dayOfWeek);
+                        const pIcon = it.period === 'evening' ? 'Tối' : (it.period === 'afternoon' ? 'Chiều' : 'Sáng');
+                        return `
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border ${theme.border} text-xs font-semibold text-slate-700 shadow-2xs">
+                            <span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>
+                            <span>${pIcon} ${dObj ? dObj.short : ''}</span>
+                            <span class="text-slate-400 font-normal">(${it.startTime}-${it.endTime})</span>
+                        </div>`;
+                    }).join('')
+                    : `<span class="text-xs text-slate-400 italic">Chưa chọn tối cố định trong tuần</span>`;
+
+                return `
+                <div class="p-4 rounded-2xl ${theme.bgSoft} border ${theme.border} flex flex-col justify-between gap-3">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-full ${theme.dot} shrink-0"></span>
+                                <h3 class="text-sm font-bold text-slate-800 truncate">${escapeHTML(stu.name)}</h3>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-white/80 text-slate-600 shrink-0">
+                                ${fixedList.length} buổi/tuần
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${pillsHtml}
+                        </div>
+                    </div>
+                    <div class="pt-1 flex justify-end">
+                        <button type="button" onclick="openFixedScheduleModal('${stu.id}')" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-cream-50 border ${theme.border} text-xs font-bold text-slate-700 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <svg class="w-3.5 h-3.5 text-lavender-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            <span>Chỉnh lịch cố định</span>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Render lưới TKB ưu tiên Buổi Tối lên đầu
+        function renderTkbBoard() {
+            const container = document.getElementById('tkbBoardContainer');
+            if (!container) return;
+
+            const weekInfo = getActiveWeekDates();
+            const firstDay = weekInfo.days[0];
+            const lastDay = weekInfo.days[6];
+            document.getElementById('tkbWeekRangeLabel').textContent =
+                `Tuần ${firstDay.shortDate} - ${lastDay.shortDate}/${lastDay.dateStr.slice(0, 4)}`;
+
+            // Lấy tất cả ca học áp dụng cho tuần đang xem (cố định + dạy bù đúng tuần này)
+            const weekItems = scheduleItems.filter(it => it.recurring || it.weekKey === weekInfo.weekKey);
+            document.getElementById('tkbWeekSummaryCount').textContent =
+                `${weekItems.length} ca dạy trong tuần (${weekItems.filter(x => x.recurring).length} cố định, ${weekItems.filter(x => !x.recurring).length} dạy bù)`;
+
+            const visibleDays = tkbDayFilter === 'all'
+                ? weekInfo.days
+                : weekInfo.days.filter(d => String(d.dayOfWeek) === tkbDayFilter);
+
+            const hasDaytimeItems = weekItems.some(it => it.period === 'morning' || it.period === 'afternoon');
+            const periodsToRender = (showDaytimeRows || hasDaytimeItems)
+                ? PERIODS_CONFIG
+                : PERIODS_CONFIG.filter(p => p.id === 'evening');
+
+            let html = periodsToRender.map(period => {
+                const isEvening = period.id === 'evening';
+                const colsClass = visibleDays.length === 1
+                    ? 'grid-cols-1'
+                    : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-7';
+
+                const dayCardsHtml = visibleDays.map(d => {
+                    const slotItems = weekItems
+                        .filter(it => it.dayOfWeek === d.dayOfWeek && it.period === period.id)
+                        .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+
+                    const isWeekend = d.dayOfWeek === 0 || d.dayOfWeek === 6;
+
+                    const itemsHtml = slotItems.length > 0
+                        ? slotItems.map(it => {
+                            const stu = getStudentById(it.studentId);
+                            const theme = stu ? (COLOR_THEMES[stu.color] || COLOR_THEMES.lavender) : COLOR_THEMES.lavender;
+                            const stuName = stu ? stu.name : 'Học sinh';
+                            const isCheckedIn = sessions.some(s => s.studentId === it.studentId && s.date === d.dateStr && s.status !== 'cancelled');
+
+                            return `
+                            <div class="p-2.5 rounded-2xl ${theme.bgSoft} border ${theme.border} space-y-2 transition hover:shadow-2xs">
+                                <div class="flex items-start justify-between gap-1">
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-extrabold text-slate-800 truncate">${escapeHTML(stuName)}</div>
+                                        <div class="text-[11px] font-bold text-slate-600">${it.startTime} - ${it.endTime}</div>
+                                    </div>
+                                    <button type="button" onclick="deleteScheduleItem('${it.id}')" class="p-1 rounded-lg text-slate-400 hover:text-peach-600 hover:bg-white/80 transition shrink-0 cursor-pointer" title="Xóa ca này">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    </button>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-1">
+                                    <span class="px-1.5 py-0.5 rounded bg-white/90 text-[10px] font-semibold text-slate-600">
+                                        ${it.mode === 'online' ? '💻 Online' : '🏠 Tại nhà'}
+                                    </span>
+                                    ${it.recurring
+                                        ? '<span class="px-1.5 py-0.5 rounded bg-lavender-100 text-lavender-700 text-[10px] font-semibold">Cố định</span>'
+                                        : '<span class="px-1.5 py-0.5 rounded bg-peach-100 text-peach-700 text-[10px] font-semibold">Dạy bù</span>'}
+                                </div>
+
+                                ${it.note ? `<p class="text-[10px] text-slate-500 truncate">${escapeHTML(it.note)}</p>` : ''}
+
+                                <button type="button" onclick="checkInFromSchedule('${it.id}', '${d.dateStr}')" class="w-full py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer ${isCheckedIn ? 'bg-mint-600 text-white' : 'bg-white hover:bg-mint-50 text-mint-700 border border-mint-200'}">
+                                    <span>${isCheckedIn ? '✓ Đã ghi sổ' : '✓ Điểm danh'}</span>
+                                </button>
+                            </div>`;
+                        }).join('')
+                        : `<div class="py-4 px-2 text-center text-[11px] text-slate-400 border border-dashed border-cream-200 rounded-2xl">
+                            Trống
+                           </div>`;
+
+                    return `
+                    <div class="p-3 rounded-2xl ${isWeekend ? 'bg-cream-50/90' : 'bg-white'} border border-cream-200 flex flex-col justify-between gap-2.5 min-h-[145px]">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between pb-1.5 border-b border-cream-100">
+                                <span class="text-xs font-extrabold ${isWeekend ? 'text-peach-600' : 'text-slate-800'}">${d.label}</span>
+                                <span class="text-[11px] font-semibold text-slate-400">${d.shortDate}</span>
+                            </div>
+                            <div class="space-y-2">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                        <button type="button" onclick="openMakeupModalForDay('${d.dateStr}', '${period.id}')" class="w-full py-1.5 rounded-xl bg-cream-50 hover:bg-cream-100 text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition cursor-pointer">
+                            + Dạy bù ${d.short}
+                        </button>
+                    </div>`;
+                }).join('');
+
+                return `
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border ${isEvening ? 'border-lavender-200 shadow-xs' : 'border-cream-200'} space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">${period.icon}</span>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-800">${period.label}</h3>
+                            <span class="text-xs text-slate-400 hidden sm:inline">• ${period.hint}</span>
+                        </div>
+                        ${isEvening ? `
+                        <button type="button" onclick="toggleDaytimeRows()" class="text-xs font-semibold text-lavender-600 hover:underline cursor-pointer">
+                            ${(showDaytimeRows || hasDaytimeItems) ? 'Thu gọn Sáng / Chiều' : '+ Hiện thêm khung Sáng / Chiều'}
+                        </button>` : ''}
+                    </div>
+                    <div class="grid ${colsClass} gap-3">
+                        ${dayCardsHtml}
+                    </div>
+                </div>`;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        // =========================================================================
+        // 7. MODAL CHỈNH LỊCH CỐ ĐỊNH THEO TÊN HỌC SINH & TỐI CÁC THỨ
+        // =========================================================================
+        function openFixedScheduleModal(studentId) {
+            const targetId = studentId || (students[0] && students[0].id);
+            if (!targetId) return;
+            populateStudentSelects();
+            document.getElementById('fixedStudentSelect').value = targetId;
+            populateFixedModalForStudent(targetId);
+            openModal('fixedScheduleModal');
+        }
+
+        function populateFixedModalForStudent(studentId) {
+            const existing = scheduleItems.filter(it => it.studentId === studentId && it.recurring);
+            modalFixedDaysMap = {};
+
+            let defaultPeriod = 'evening';
+            let defaultMode = 'home';
+            let defaultStart = '19:30';
+            let defaultEnd = '21:00';
+
+            if (existing.length > 0) {
+                defaultPeriod = existing[0].period || 'evening';
+                defaultMode = existing[0].mode || 'home';
+                defaultStart = existing[0].startTime || '19:30';
+                defaultEnd = existing[0].endTime || '21:00';
+
+                existing.forEach(it => {
+                    modalFixedDaysMap[it.dayOfWeek] = {
+                        startTime: it.startTime,
+                        endTime: it.endTime
+                    };
+                });
+            }
+
+            document.getElementById('fixedDefaultPeriod').value = defaultPeriod;
+            document.getElementById('fixedDefaultMode').value = defaultMode;
+            document.getElementById('fixedDefaultStart').value = defaultStart;
+            document.getElementById('fixedDefaultEnd').value = defaultEnd;
+
+            renderFixedDayPills();
+            renderPerDayTimeCustomizer();
+            checkFixedScheduleConflicts();
+        }
+
+        function renderFixedDayPills() {
+            const container = document.getElementById('fixedDayPillsContainer');
+            if (!container) return;
+
+            container.innerHTML = DAYS_ORDERED.map(d => {
+                const isSelected = Boolean(modalFixedDaysMap[d.day]);
+                const cls = isSelected
+                    ? 'bg-lavender-600 text-white border-lavender-600 shadow-xs font-bold'
+                    : 'bg-cream-50 text-slate-600 border-cream-200 hover:bg-cream-100 font-semibold';
+                return `
+                <button type="button" onclick="toggleFixedDaySelection(${d.day})" class="py-2.5 px-1 rounded-xl border text-xs transition flex flex-col items-center justify-center gap-0.5 cursor-pointer ${cls}">
+                    <span>${d.short}</span>
+                    <span class="text-[9px] opacity-85">${isSelected ? '✓ Học' : 'Nghỉ'}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function toggleFixedDaySelection(dayNum) {
+            if (modalFixedDaysMap[dayNum]) {
+                delete modalFixedDaysMap[dayNum];
+            } else {
+                const startTime = document.getElementById('fixedDefaultStart').value || '19:30';
+                const endTime = document.getElementById('fixedDefaultEnd').value || '21:00';
+                modalFixedDaysMap[dayNum] = { startTime, endTime };
+            }
+            renderFixedDayPills();
+            renderPerDayTimeCustomizer();
+            checkFixedScheduleConflicts();
+        }
+
+        function clearAllFixedDaysSelection() {
+            modalFixedDaysMap = {};
+            renderFixedDayPills();
+            renderPerDayTimeCustomizer();
+            checkFixedScheduleConflicts();
+        }
+
+        function onFixedPeriodChange(period) {
+            if (period === 'evening') {
+                document.getElementById('fixedDefaultStart').value = '19:30';
+                document.getElementById('fixedDefaultEnd').value = '21:00';
+            } else if (period === 'afternoon') {
+                document.getElementById('fixedDefaultStart').value = '14:30';
+                document.getElementById('fixedDefaultEnd').value = '16:00';
+            } else {
+                document.getElementById('fixedDefaultStart').value = '08:30';
+                document.getElementById('fixedDefaultEnd').value = '10:00';
+            }
+            applyDefaultTimeToAllSelectedDays();
+        }
+
+        function applyDefaultTimeToAllSelectedDays() {
+            const start = document.getElementById('fixedDefaultStart').value;
+            const end = document.getElementById('fixedDefaultEnd').value;
+            Object.keys(modalFixedDaysMap).forEach(dayKey => {
+                modalFixedDaysMap[dayKey] = { startTime: start, endTime: end };
+            });
+            renderPerDayTimeCustomizer();
+            checkFixedScheduleConflicts();
+        }
+
+        function updateSingleFixedDayTime(dayNum, field, value) {
+            if (!modalFixedDaysMap[dayNum]) return;
+            modalFixedDaysMap[dayNum][field] = value;
+            checkFixedScheduleConflicts();
+        }
+
+        function renderPerDayTimeCustomizer() {
+            const container = document.getElementById('perDayTimeCustomizer');
+            if (!container) return;
+
+            const selectedDays = DAYS_ORDERED.filter(d => Boolean(modalFixedDaysMap[d.day]));
+            if (selectedDays.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-2">Chưa tích chọn thứ nào (Học sinh này sẽ không có lịch cố định).</p>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="text-[11px] font-semibold text-slate-600">Chi tiết giờ từng buổi đã chọn (có thể sửa riêng từng thứ):</div>
+                <div class="space-y-1.5">
+                    ${selectedDays.map(d => {
+                        const slot = modalFixedDaysMap[d.day];
+                        return `
+                        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-lavender-50/60 border border-lavender-100">
+                            <span class="text-xs font-bold text-lavender-800 pl-1">${d.label}</span>
+                            <div class="flex items-center gap-1.5">
+                                <input type="time" value="${slot.startTime}" onchange="updateSingleFixedDayTime(${d.day}, 'startTime', this.value)" class="px-2 py-1 rounded-lg bg-white border border-cream-200 text-xs font-semibold text-slate-800">
+                                <span class="text-xs text-slate-400">&rarr;</span>
+                                <input type="time" value="${slot.endTime}" onchange="updateSingleFixedDayTime(${d.day}, 'endTime', this.value)" class="px-2 py-1 rounded-lg bg-white border border-cream-200 text-xs font-semibold text-slate-800">
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>`;
+        }
+
+        function checkFixedScheduleConflicts() {
+            const studentId = document.getElementById('fixedStudentSelect').value;
+            const warnBox = document.getElementById('fixedConflictWarning');
+            const warnDetails = document.getElementById('fixedConflictDetails');
+            if (!warnBox || !warnDetails) return;
+
+            const conflicts = [];
+            Object.entries(modalFixedDaysMap).forEach(([dayKey, slot]) => {
+                const dayNum = Number(dayKey);
+                const sMin = timeToMinutes(slot.startTime);
+                const eMin = timeToMinutes(slot.endTime);
+
+                const others = scheduleItems.filter(it =>
+                    it.recurring &&
+                    it.studentId !== studentId &&
+                    it.dayOfWeek === dayNum
+                );
+
+                others.forEach(other => {
+                    const oStart = timeToMinutes(other.startTime);
+                    const oEnd = timeToMinutes(other.endTime);
+                    if (sMin < oEnd && eMin > oStart) {
+                        const otherStu = getStudentById(other.studentId);
+                        const dayObj = DAYS_ORDERED.find(d => d.day === dayNum);
+                        conflicts.push(`• ${dayObj ? dayObj.label : ''}: Trùng giờ với <strong>${escapeHTML(otherStu ? otherStu.name : 'HS khác')}</strong> (${other.startTime} - ${other.endTime})`);
+                    }
+                });
+            });
+
+            if (conflicts.length > 0) {
+                warnDetails.innerHTML = conflicts.map(c => `<p>${c}</p>`).join('');
+                warnBox.classList.remove('hidden');
+            } else {
+                warnBox.classList.add('hidden');
+            }
+        }
+
+        function handleSaveFixedStudentSchedule(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('fixedStudentSelect').value;
+            const period = document.getElementById('fixedDefaultPeriod').value;
+            const mode = document.getElementById('fixedDefaultMode').value;
+
+            // Xóa lịch cố định cũ của riêng học sinh này, giữ nguyên lịch của 2 em còn lại
+            scheduleItems = scheduleItems.filter(it => !(it.studentId === studentId && it.recurring));
+
+            // Thêm các thứ cố định mới được tích
+            Object.entries(modalFixedDaysMap).forEach(([dayKey, slot]) => {
+                scheduleItems.push({
+                    id: 'sch_' + Date.now() + '_' + dayKey + '_' + Math.random().toString(36).slice(2, 5),
+                    studentId,
+                    dayOfWeek: Number(dayKey),
+                    period,
+                    startTime: slot.startTime,
+                    endTime: slot.endTime,
+                    mode,
+                    recurring: true,
+                    weekKey: '',
+                    note: ''
+                });
+            });
+
+            saveSchedule();
+            closeModal('fixedScheduleModal');
+            renderStudents();
+            renderTkbSection();
+
+            const stu = getStudentById(studentId);
+            showToast(`Đã cập nhật lịch cố định cho ${stu ? stu.name : 'học sinh'}!`);
+        }
+
+        // =========================================================================
+        // 8. THÊM BUỔI DẠY BÙ / ĐỔI LỊCH TUẦN NÀY & ĐIỂM DANH TỪ TKB
+        // =========================================================================
+        function openMakeupModal() {
+            const weekInfo = getActiveWeekDates();
+            openMakeupModalForDay(weekInfo.days[5].dateStr, 'evening'); // Mặc định Thứ 7 tuần đang xem
+        }
+
+        function openMakeupModalForDay(dateStr, period) {
+            populateStudentSelects();
+            document.getElementById('makeupDateInput').value = dateStr;
+            document.getElementById('makeupPeriodSelect').value = period || 'evening';
+            onMakeupPeriodChange(period || 'evening');
+            document.getElementById('makeupNoteInput').value = '';
+            checkMakeupConflict();
+            openModal('makeupScheduleModal');
+        }
+
+        function onMakeupPeriodChange(period) {
+            if (period === 'evening') {
+                document.getElementById('makeupStartTime').value = '19:30';
+                document.getElementById('makeupEndTime').value = '21:00';
+            } else if (period === 'afternoon') {
+                document.getElementById('makeupStartTime').value = '14:30';
+                document.getElementById('makeupEndTime').value = '16:00';
+            } else {
+                document.getElementById('makeupStartTime').value = '08:30';
+                document.getElementById('makeupEndTime').value = '10:00';
+            }
+            checkMakeupConflict();
+        }
+
+        function checkMakeupConflict() {
+            const dateStr = document.getElementById('makeupDateInput').value;
+            const start = document.getElementById('makeupStartTime').value;
+            const end = document.getElementById('makeupEndTime').value;
+            const warn = document.getElementById('makeupConflictWarning');
+            if (!dateStr || !warn) return;
+
+            const dObj = parseLocalDate(dateStr);
+            const dayNum = dObj.getDay();
+            const wk = getWeekKeyFromDateStr(dateStr);
+            const sMin = timeToMinutes(start);
+            const eMin = timeToMinutes(end);
+
+            const conflicts = scheduleItems.filter(it =>
+                (it.recurring || it.weekKey === wk) &&
+                it.dayOfWeek === dayNum &&
+                sMin < timeToMinutes(it.endTime) &&
+                eMin > timeToMinutes(it.startTime)
+            );
+
+            if (conflicts.length > 0) {
+                const names = conflicts.map(c => {
+                    const st = getStudentById(c.studentId);
+                    return `${st ? st.name : 'HS'} (${c.startTime}-${c.endTime})`;
+                }).join(', ');
+                warn.textContent = `⚠️ Khung giờ này đang trùng với: ${names}`;
+                warn.classList.remove('hidden');
+            } else {
+                warn.classList.add('hidden');
+            }
+        }
+
+        function handleSaveMakeupSchedule(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('makeupStudentSelect').value;
+            const dateStr = document.getElementById('makeupDateInput').value;
+            const period = document.getElementById('makeupPeriodSelect').value;
+            const startTime = document.getElementById('makeupStartTime').value;
+            const endTime = document.getElementById('makeupEndTime').value;
+            const mode = document.getElementById('makeupModeSelect').value;
+            const note = document.getElementById('makeupNoteInput').value.trim();
+
+            if (!studentId || !dateStr) return;
+
+            const dObj = parseLocalDate(dateStr);
+            const dayOfWeek = dObj.getDay();
+            const weekKey = getWeekKeyFromDateStr(dateStr);
+
+            scheduleItems.push({
+                id: 'sch_mk_' + Date.now(),
+                studentId,
+                dayOfWeek,
+                period,
+                startTime,
+                endTime,
+                mode,
+                recurring: false,
+                weekKey,
+                note
+            });
+
+            saveSchedule();
+            closeModal('makeupScheduleModal');
+            renderTkbSection();
+            showToast('Đã thêm buổi dạy bù vào tuần này!');
+        }
+
+        function deleteScheduleItem(schId) {
+            scheduleItems = scheduleItems.filter(it => it.id !== schId);
+            saveSchedule();
+            renderStudents();
+            renderTkbSection();
+            showToast('Đã xóa ca dạy khỏi TKB');
+        }
+
+        function checkInFromSchedule(schId, dateStr) {
+            const sch = scheduleItems.find(it => it.id === schId);
+            if (!sch) return;
+            const stu = getStudentById(sch.studentId);
+            if (!stu) return;
+
+            const alreadyExists = sessions.some(s =>
+                s.studentId === sch.studentId &&
+                s.date === dateStr &&
+                s.status !== 'cancelled'
+            );
+
+            if (alreadyExists) {
+                showToast(`Buổi ngày ${formatDateVN(dateStr)} của ${stu.name} đã có trong sổ rồi!`);
+                return;
+            }
+
+            const qty = stu.billingType === 'hourly'
+                ? calcDurationHours(sch.startTime, sch.endTime)
+                : 1;
+
+            sessions.unshift({
+                id: 'ses_tkb_' + Date.now(),
+                studentId: sch.studentId,
+                date: dateStr,
+                quantity: qty,
+                status: sch.recurring ? 'taught' : 'makeup',
+                isPaid: false,
+                notes: sch.note || `Lịch ${sch.startTime}-${sch.endTime}`
+            });
+
+            saveSessions();
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+            renderTkbBoard();
+            showToast(`✓ Đã điểm danh ${stu.name} (${formatDateVN(dateStr)}) vào bảng tính tiền!`);
+        }
+
+        // =========================================================================
+        // 9. CHỈNH SỬA HỌC SINH, BUỔI DẠY & BÁO HỌC PHÍ / TKB CHO PHỤ HUYNH
+        // =========================================================================
+        function openEditStudentModal(studentId) {
+            const stu = getStudentById(studentId);
+            if (!stu) return;
+            document.getElementById('editStudentId').value = stu.id;
+            document.getElementById('editStudentName').value = stu.name;
+            document.getElementById('editStudentSubject').value = stu.subject;
+            document.getElementById('editStudentBillingType').value = stu.billingType;
+            document.getElementById('editStudentRate').value = stu.rate;
+            selectStudentColor(stu.color || 'lavender');
+            openModal('editStudentModal');
+        }
+
+        function selectStudentColor(colorKey) {
+            document.getElementById('editStudentColor').value = colorKey;
+            document.querySelectorAll('.color-choice').forEach(btn => {
+                if (btn.dataset.color === colorKey) {
+                    btn.classList.add('ring-slate-800', 'scale-110');
+                    btn.classList.remove('ring-transparent');
+                } else {
+                    btn.classList.remove('ring-slate-800', 'scale-110');
+                    btn.classList.add('ring-transparent');
+                }
+            });
+        }
+
+        function handleSaveStudent(e) {
+            e.preventDefault();
+            const id = document.getElementById('editStudentId').value;
+            const stu = getStudentById(id);
+            if (!stu) return;
+
+            stu.name = document.getElementById('editStudentName').value.trim();
+            stu.subject = document.getElementById('editStudentSubject').value.trim();
+            stu.billingType = document.getElementById('editStudentBillingType').value;
+            stu.rate = Number(document.getElementById('editStudentRate').value) || 0;
+            stu.color = document.getElementById('editStudentColor').value || 'lavender';
+
+            saveStudents();
+            closeModal('editStudentModal');
+            renderAll();
+            showToast('Đã cập nhật thông tin học sinh!');
+        }
+
+        function openEditSessionModal(sessionId) {
+            const ses = sessions.find(s => s.id === sessionId);
+            if (!ses) return;
+            populateStudentSelects();
+            document.getElementById('editSessionId').value = ses.id;
+            document.getElementById('editSessionStudent').value = ses.studentId;
+            document.getElementById('editSessionDate').value = ses.date;
+            document.getElementById('editSessionQuantity').value = ses.quantity;
+            document.getElementById('editSessionStatus').value = ses.status;
+            document.getElementById('editSessionPaid').value = ses.isPaid ? 'paid' : 'unpaid';
+            document.getElementById('editSessionNotes').value = ses.notes || '';
+            openModal('editSessionModal');
+        }
+
+        function handleUpdateSession(e) {
+            e.preventDefault();
+            const id = document.getElementById('editSessionId').value;
+            const ses = sessions.find(s => s.id === id);
+            if (!ses) return;
+
+            ses.studentId = document.getElementById('editSessionStudent').value;
+            ses.date = document.getElementById('editSessionDate').value;
+            ses.quantity = parseFloat(document.getElementById('editSessionQuantity').value) || 1;
+            ses.status = document.getElementById('editSessionStatus').value;
+            ses.isPaid = document.getElementById('editSessionPaid').value === 'paid';
+            ses.notes = document.getElementById('editSessionNotes').value.trim();
+
+            saveSessions();
+            closeModal('editSessionModal');
+            renderStudents();
+            renderSessions();
+            updateGlobalSummary();
+            renderTkbBoard();
+            showToast('Đã cập nhật buổi dạy!');
+        }
+
+        function openInvoiceModal(studentId) {
+            currentInvoiceStudentId = studentId;
+            currentInvoiceScope = 'unpaid';
+            updateInvoiceModalUI();
+            openModal('invoiceMessageModal');
+        }
+
+        function switchInvoiceScope(scope) {
+            currentInvoiceScope = scope;
+            updateInvoiceModalUI();
+        }
+
+        function updateInvoiceModalUI() {
+            const btnUnpaid = document.getElementById('invoiceScopeUnpaid');
+            const btnAll = document.getElementById('invoiceScopeAll');
+
+            if (currentInvoiceScope === 'unpaid') {
+                btnUnpaid.className = 'flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition bg-white text-slate-800 shadow-2xs cursor-pointer';
+                btnAll.className = 'flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition text-slate-500 cursor-pointer';
+            } else {
+                btnAll.className = 'flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition bg-white text-slate-800 shadow-2xs cursor-pointer';
+                btnUnpaid.className = 'flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition text-slate-500 cursor-pointer';
+            }
+
+            const stu = getStudentById(currentInvoiceStudentId);
+            if (!stu) return;
+
+            let list = getSessionsInPeriod().filter(s => s.studentId === stu.id && s.status !== 'cancelled');
+            if (currentInvoiceScope === 'unpaid') {
+                list = list.filter(s => !s.isPaid);
+            }
+            list.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+            const unitText = stu.billingType === 'hourly' ? 'giờ' : 'buổi';
+            const monthTitle = selectedMonth
+                ? `tháng ${selectedMonth.split('-')[1]}/${selectedMonth.split('-')[0]}`
+                : 'các buổi vừa qua';
+
+            let totalQty = 0;
+            let totalMoney = 0;
+            const lines = list.map((s, idx) => {
+                const fee = calculateSessionFee(s, stu);
+                totalQty += Number(s.quantity) || 0;
+                totalMoney += fee;
+                const notePart = s.notes ? ` (${s.notes})` : '';
+                return `${idx + 1}. ${getDayOfWeekLabel(s.date)}, ${formatDateVN(s.date)}: ${s.quantity} ${unitText} - ${formatCurrency(fee)}${notePart}`;
+            });
+
+            const msg = list.length === 0
+                ? `Chào anh/chị, hiện tại em ${stu.name} không có buổi học nào chưa thanh toán trong ${monthTitle} ạ.`
+                : `Chào anh/chị, em gửi tổng kết học phí môn ${stu.subject} của ${stu.name} (${monthTitle}):\n\n` +
+                  lines.join('\n') +
+                  `\n\n• Tổng thời lượng: ${totalQty} ${unitText} (Đơn giá: ${formatCurrency(stu.rate)}/${unitText})\n` +
+                  `• Tổng học phí cần thanh toán: ${formatCurrency(totalMoney)}\n\n` +
+                  `Anh/chị kiểm tra giúp em nhé. Em cảm ơn ạ!`;
+
+            document.getElementById('invoicePreviewText').value = msg;
+        }
+
+        function openShareTkbModal() {
+            const btnGroup = document.getElementById('shareTkbStudentButtons');
+            btnGroup.innerHTML =
+                `<button type="button" onclick="generateShareTkbText('all')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold cursor-pointer">Tất cả 3 HS</button>` +
+                students.map(s => `<button type="button" onclick="generateShareTkbText('${s.id}')" class="px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-xs font-semibold cursor-pointer">${escapeHTML(s.name)}</button>`).join('');
+
+            generateShareTkbText('all');
+            openModal('shareTkbModal');
+        }
+
+        function generateShareTkbText(targetStudentId) {
+            const targetStudents = targetStudentId === 'all'
+                ? students
+                : students.filter(s => s.id === targetStudentId);
+
+            const blocks = targetStudents.map(stu => {
+                const fixed = scheduleItems
+                    .filter(it => it.studentId === stu.id && it.recurring)
+                    .sort((a, b) => (a.dayOfWeek === 0 ? 7 : a.dayOfWeek) - (b.dayOfWeek === 0 ? 7 : b.dayOfWeek));
+
+                if (fixed.length === 0) {
+                    return `• ${stu.name} (${stu.subject}): Chưa xếp lịch cố định`;
+                }
+
+                const lines = fixed.map(it => {
+                    const dObj = DAYS_ORDERED.find(d => d.day === it.dayOfWeek);
+                    const pLabel = it.period === 'evening' ? 'Tối' : (it.period === 'afternoon' ? 'Chiều' : 'Sáng');
+                    return `   - ${pLabel} ${dObj ? dObj.label : ''}: ${it.startTime} - ${it.endTime} (${it.mode === 'online' ? 'Online' : 'Tại nhà'})`;
+                });
+
+                return `• ${stu.name} (${stu.subject}):\n${lines.join('\n')}`;
+            });
+
+            const header = targetStudentId === 'all'
+                ? '📅 LỊCH DẠY CỐ ĐỊNH HÀNG TUẦN:\n\n'
+                : `📅 LỊCH HỌC CỐ ĐỊNH CỦA ${targetStudents[0]?.name.toUpperCase()}:\n\n`;
+
+            document.getElementById('tkbSharePreviewText').value = header + blocks.join('\n\n');
+        }
+
+        // =========================================================================
+        // 10. NHẬP / XUẤT CSV, SAO LƯU JSON & ĐỒNG BỘ ĐA THIẾT BỊ
+        // =========================================================================
+        function exportToCSV() {
+            const list = getSessionsInPeriod().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+            const headers = ['Ngày', 'Thứ', 'Học sinh', 'Môn học', 'Hình thức', 'Số lượng', 'Đơn giá (VNĐ)', 'Thành tiền (VNĐ)', 'Trạng thái dạy', 'Thanh toán', 'Ghi chú'];
+
+            const rows = list.map(ses => {
+                const stu = getStudentById(ses.studentId);
+                if (!stu) return [];
+                const unitText = stu.billingType === 'hourly' ? 'Theo giờ' : 'Theo buổi';
+                const fee = calculateSessionFee(ses, stu);
+                const statusText = ses.status === 'makeup' ? 'Dạy bù' : (ses.status === 'cancelled' ? 'Nghỉ' : 'Đã dạy');
+                const paidText = ses.isPaid ? 'Đã thu tiền' : 'Chưa thu tiền';
+                return [
+                    formatDateVN(ses.date),
+                    getDayOfWeekLabel(ses.date),
+                    stu.name,
+                    stu.subject,
+                    unitText,
+                    ses.quantity,
+                    stu.rate,
+                    fee,
+                    statusText,
+                    paidText,
+                    ses.notes || ''
+                ];
+            }).filter(r => r.length > 0);
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Bang_Ke_Gia_Su_${selectedMonth || 'Tat_Ca'}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất bảng kê Excel (.CSV)!');
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        cur += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(cur.trim());
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            result.push(cur.trim());
+            return result;
+        }
+
+        function importFromCSVFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const text = String(e.target.result || '').replace(/^\uFEFF/, '');
+                    const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+                    if (lines.length < 2) {
+                        showToast('File CSV không có dữ liệu hợp lệ', 'error');
+                        return;
+                    }
+
+                    let addedCount = 0;
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = parseCSVLine(lines[i]);
+                        if (cols.length < 8) continue;
+
+                        const rawDate = cols[0]; // dd/mm/yyyy
+                        const dParts = rawDate.split('/');
+                        if (dParts.length !== 3) continue;
+                        const isoDate = `${dParts[2]}-${dParts[1].padStart(2, '0')}-${dParts[0].padStart(2, '0')}`;
+
+                        const stuName = cols[2];
+                        const stuSubject = cols[3] || 'Gia sư';
+                        const billingType = (cols[4] || '').toLowerCase().includes('giờ') ? 'hourly' : 'session';
+                        const qty = parseFloat(cols[5]) || 1;
+                        const rate = Number(String(cols[6]).replace(/[^\d]/g, '')) || 100000;
+                        const statusStr = (cols[8] || '').toLowerCase();
+                        const status = statusStr.includes('bù') ? 'makeup' : (statusStr.includes('nghỉ') ? 'cancelled' : 'taught');
+                        const isPaid = (cols[9] || '').toLowerCase().includes('đã thu');
+                        const notes = cols[10] || '';
+
+                        let stu = students.find(s => s.name.toLowerCase() === stuName.toLowerCase());
+                        if (!stu) {
+                            stu = {
+                                id: 'stu_' + Date.now() + '_' + i,
+                                name: stuName,
+                                subject: stuSubject,
+                                billingType,
+                                rate,
+                                color: 'lavender'
+                            };
+                            students.push(stu);
+                        }
+
+                        const dup = sessions.some(s => s.studentId === stu.id && s.date === isoDate && Number(s.quantity) === qty && (s.notes || '') === notes);
+                        if (!dup) {
+                            sessions.push({
+                                id: 'ses_csv_' + Date.now() + '_' + i,
+                                studentId: stu.id,
+                                date: isoDate,
+                                quantity: qty,
+                                status,
+                                isPaid,
+                                notes
+                            });
+                            addedCount++;
+                        }
+                    }
+
+                    persistAllLocal();
+                    closeModal('backupModal');
+                    renderAll();
+                    showToast(`Đã nhập thành công ${addedCount} buổi dạy từ file CSV!`);
+                } catch (err) {
+                    console.error(err);
+                    showToast('Lỗi đọc file CSV, vui lòng kiểm tra định dạng', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function downloadBackupJSON() {
+            const payload = {
+                version: 3,
+                exportedAt: new Date().toISOString(),
+                students,
+                scheduleItems,
+                sessions
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `So_Tay_Gia_Su_Backup_${getCurrentYearMonth()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Đã tải file sao lưu JSON!');
+        }
+
+        function restoreBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data || !Array.isArray(data.students)) {
+                        showToast('File sao lưu JSON không hợp lệ', 'error');
+                        return;
+                    }
+                    students = data.students;
+                    scheduleItems = Array.isArray(data.scheduleItems) ? data.scheduleItems : [];
+                    sessions = Array.isArray(data.sessions) ? data.sessions : [];
+                    persistAllLocal();
+                    closeModal('backupModal');
+                    renderAll();
+                    showToast('Đã khôi phục dữ liệu thành công!');
+                } catch (err) {
+                    showToast('Không thể đọc file JSON này', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function confirmResetDefaultNovember() {
+            closeModal('backupModal');
+            openConfirmModal(
+                'Khôi phục dữ liệu mẫu T11/2026',
+                'Thao tác này sẽ nạp lại 3 học sinh (Con cô Ngân, Ngọc Linh, Đăng), lịch cố định tối các thứ và 14 buổi dạy tháng 11/2026. Tiếp tục?',
+                () => {
+                    students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+                    scheduleItems = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+                    sessions = JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+                    selectedMonth = '2026-11';
+                    document.getElementById('monthFilter').value = '2026-11';
+                    persistAllLocal();
+                    renderAll();
+                    showToast('Đã khôi phục dữ liệu tháng 11/2026!');
+                }
+            );
+        }
+
+        // Đồng bộ qua Link nhanh & Firebase REST API
+        function openSyncModal() {
+            if (fbRestConfig) {
+                document.getElementById('fbDbUrlInput').value = fbRestConfig.dbUrl || '';
+                document.getElementById('fbRoomInput').value = fbRestConfig.roomCode || '';
+                document.getElementById('fbSecretInput').value = fbRestConfig.secret || '';
+            }
+            updateSyncStatusBadge();
+            openModal('syncRoomModal');
+        }
+
+        function updateSyncStatusBadge() {
+            const dot = document.getElementById('syncStatusDot');
+            const text = document.getElementById('syncStatusText');
+            const fbBadge = document.getElementById('fbRestBadge');
+
+            if (fbRestConfig && fbRestConfig.dbUrl && fbRestConfig.roomCode) {
+                dot.className = 'w-2 h-2 rounded-full bg-mint-500 shrink-0';
+                text.textContent = `Cloud • ${fbRestConfig.roomCode}`;
+                if (fbBadge) {
+                    fbBadge.textContent = `Đã kết nối (${fbRestConfig.roomCode})`;
+                    fbBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-mint-100 text-mint-700';
+                }
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+                text.textContent = 'Lưu cục bộ';
+                if (fbBadge) {
+                    fbBadge.textContent = 'Chưa kết nối';
+                    fbBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-500 border border-cream-200';
+                }
+            }
+        }
+
+        function generateAndCopySyncLink() {
+            try {
+                const payload = { students, scheduleItems, sessions };
+                const jsonStr = JSON.stringify(payload);
+                const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+                const baseUrl = window.location.href.split('#')[0];
+                const fullLink = `${baseUrl}#sync=${encoded}`;
+
+                const temp = document.createElement('textarea');
+                temp.value = fullLink;
+                document.body.appendChild(temp);
+                temp.select();
+                temp.setSelectionRange(0, 999999);
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast('Đã sao chép Link đồng bộ! Hãy gửi link này sang máy khác.');
+            } catch (e) {
+                showToast('Không thể tạo link đồng bộ', 'error');
+            }
+        }
+
+        function buildFirebaseRestEndpoint(cfg) {
+            const cleanUrl = String(cfg.dbUrl || '').trim().replace(/\/+$/, '');
+            const cleanRoom = String(cfg.roomCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '-');
+            const authParam = cfg.secret ? `?auth=${encodeURIComponent(cfg.secret.trim())}` : '';
+            return `${cleanUrl}/tutor_rooms/${cleanRoom}.json${authParam}`;
+        }
+
+        async function connectAndPushFirebaseRest() {
+            const dbUrl = document.getElementById('fbDbUrlInput').value.trim();
+            const roomCode = document.getElementById('fbRoomInput').value.trim().toUpperCase();
+            const secret = document.getElementById('fbSecretInput').value.trim();
+
+            if (!dbUrl || !roomCode) {
+                showToast('Vui lòng nhập Firebase URL và Mã phòng', 'error');
+                return;
+            }
+
+            fbRestConfig = { dbUrl, roomCode, secret };
+            localStorage.setItem(STORAGE_KEY_FB_REST, JSON.stringify(fbRestConfig));
+            updateSyncStatusBadge();
+
+            try {
+                const endpoint = buildFirebaseRestEndpoint(fbRestConfig);
+                const res = await fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        students,
+                        scheduleItems,
+                        sessions,
+                        updatedAt: Date.now()
+                    })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                showToast(`Đã kết nối & đẩy dữ liệu lên phòng ${roomCode}!`);
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi kết nối Firebase REST API (Kiểm tra URL hoặc Rules)', 'error');
+            }
+        }
+
+        async function pullFromFirebaseRest() {
+            const dbUrl = document.getElementById('fbDbUrlInput').value.trim();
+            const roomCode = document.getElementById('fbRoomInput').value.trim().toUpperCase();
+            const secret = document.getElementById('fbSecretInput').value.trim();
+
+            if (!dbUrl || !roomCode) {
+                showToast('Vui lòng nhập Firebase URL và Mã phòng', 'error');
+                return;
+            }
+
+            fbRestConfig = { dbUrl, roomCode, secret };
+            localStorage.setItem(STORAGE_KEY_FB_REST, JSON.stringify(fbRestConfig));
+            updateSyncStatusBadge();
+
+            try {
+                const endpoint = buildFirebaseRestEndpoint(fbRestConfig);
+                const res = await fetch(endpoint);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !Array.isArray(data.students)) {
+                    showToast('Phòng này chưa có dữ liệu trên Firebase', 'error');
+                    return;
+                }
+                students = data.students;
+                scheduleItems = Array.isArray(data.scheduleItems) ? data.scheduleItems : [];
+                sessions = Array.isArray(data.sessions) ? data.sessions : [];
+                persistAllLocal();
+                renderAll();
+                showToast(`Đã tải dữ liệu mới nhất từ phòng ${roomCode}!`);
+            } catch (err) {
+                console.error(err);
+                showToast('Không thể tải dữ liệu từ Firebase', 'error');
+            }
+        }
+
+        async function autoPushFirebaseRest() {
+            if (!fbRestConfig || !fbRestConfig.dbUrl || !fbRestConfig.roomCode) return;
+            try {
+                const endpoint = buildFirebaseRestEndpoint(fbRestConfig);
+                await fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        students,
+                        scheduleItems,
+                        sessions,
+                        updatedAt: Date.now()
+                    })
+                });
+            } catch (e) {
+                // Giữ im lặng nếu mất mạng tạm thời, dữ liệu đã lưu trong localStorage
+            }
+        }
+
+        function disconnectFirebaseRest() {
+            fbRestConfig = null;
+            localStorage.removeItem(STORAGE_KEY_FB_REST);
+            document.getElementById('fbDbUrlInput').value = '';
+            document.getElementById('fbRoomInput').value = '';
+            document.getElementById('fbSecretInput').value = '';
+            updateSyncStatusBadge();
+            showToast('Đã ngắt kết nối Firebase');
+        }
+
+        // =========================================================================
+        // 11. TIỆN ÍCH MODAL, CLIPBOARD & TOAST
+        // =========================================================================
+        function openModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalDesc').textContent = desc;
+            const btn = document.getElementById('confirmModalBtn');
+            btn.onclick = function() {
+                closeModal('confirmActionModal');
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+            openModal('confirmActionModal');
+        }
+
+        function copyTextFromElement(elementId, successMsg) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.select();
+            el.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Đã sao chép!');
+            } catch (e) {
+                showToast('Không thể sao chép tự động', 'error');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-peach-600 text-white' : 'bg-slate-800 text-white';
+            toast.className = `px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold ${bg} modal-animate pointer-events-auto max-w-xs sm:max-w-sm`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 12. KHỞI CHẠY ỨNG DỤNG AN TOÀN
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadData();
+
+                // Thiết lập giá trị mặc định cho form & bộ lọc tháng 11/2026
+                document.getElementById('monthFilter').value = '2026-11';
+                document.getElementById('sessionDate').value = '2026-11-28';
+
+                document.getElementById('sessionQuantity').addEventListener('input', updateFormUnitHint);
+                document.getElementById('sessionStatus').addEventListener('change', updateFormUnitHint);
+
+                // Đóng modal khi bấm ra ngoài nền tối
+                [
+                    'fixedScheduleModal',
+                    'makeupScheduleModal',
+                    'shareTkbModal',
+                    'editStudentModal',
+                    'editSessionModal',
+                    'invoiceMessageModal',
+                    'backupModal',
+                    'syncRoomModal',
+                    'confirmActionModal'
+                ].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('click', function(e) {
+                            if (e.target === this) closeModal(id);
+                        });
+                    }
+                });
+
+                renderAll();
+                switchTab('finance');
+            } catch (err) {
+                console.error('Lỗi khởi tạo ứng dụng:', err);
+            }
+        });
+    </script>
+</body>
+</html>
